@@ -1,916 +1,269 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohammed Abdelraouf</title>
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%230d1117'/%3E%3Crect x='4' y='4' width='92' height='92' rx='24' fill='none' stroke='%2358a6ff' stroke-width='6' stroke-opacity='0.85'/%3E%3Cpath d='M30 35 L18 50 L30 65 M70 35 L82 50 L70 65 M54 32 L44 68' stroke='%2358a6ff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
-    <link rel="alternate icon" href="favicon.svg">
-    
-    <!-- Meta SEO Tags -->
-    <meta name="description" content="Personal Portfolio of Mohammed Abdelraouf - MIS Student at MTI University, Aspiring Back-End PHP Developer, Live Chat Specialist (Teleperformance - Talabat), and Tech Enthusiast based in Egypt.">
-    <meta name="keywords" content="Mohammed Abdelraouf, MIS, Back-End Developer, PHP Developer, Teleperformance, Talabat, IT Hardware, Cybersecurity, Egypt Web Developer">
-    <meta name="author" content="Mohammed Abdelraouf">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohammed Abdelraouf</title>
+<meta name="claude:search" content="A dark personal portfolio of a business student and web developer. Scrolling plays a 600-frame 3D film in which glossy blocks spell a name, then rebuild into a bar chart, a chat bubble, a house, a code tag, a database and a browser window. Below it are projects running live in device frames, work history, skills and contact details. Deep dark grounds with bright red, yellow and lilac, GSAP and Three.js motion.">
+<meta name="description" content="Mohammed Abdelraouf, business information systems student and web developer in Egypt. Projects, work and contact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314070b'/%3E%3Cpath d='M7 18h5v7H7zM14 12h5v13h-5zM21 6h5v19h-5z' fill='%23ffc83d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--red:#ff5a3d;--ink:#14070b;--butter:#ffc83d;--leaf:#5fd39a;--lilac:#c9b8ff;--pink:#ffb5c2;--txt:#fff4f1;--soft:#d9c3c7;--ground:#14070b;--glow:#4a1420;--fg:#fff4f1;--g:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ink)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--ground);color:var(--txt);font:400 17px/1.6 Rubik,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,72px)}h3{font-size:clamp(28px,3.6vw,50px)}
+p{text-wrap:pretty}img{display:block;max-width:100%;height:auto}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 26px;border-radius:14px;background:var(--butter);color:var(--ink);font-weight:700;text-decoration:none;transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+.btn.lite{background:var(--txt);color:var(--ink)}.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:active{transform:scale(.95)}@media(hover:hover){.btn:hover{transform:translateY(-3px)}}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#gl{background:radial-gradient(60vmax 52vmax at var(--gx,50%) 38%,var(--glow),transparent);position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none}
+.solid{position:relative;z-index:2}
+header{position:fixed;z-index:9;inset:14px var(--g) auto;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+header>*{pointer-events:auto;background:#2c151c;box-shadow:0 0 0 1px #ffffff1f,0 10px 26px -8px #000a;color:var(--txt);border-radius:14px}
+header .me{display:flex;align-items:center;min-height:48px;padding:0 18px;font-weight:900;text-decoration:none;white-space:nowrap}
+header nav{display:flex;align-items:center;padding:0 6px}
+header nav :is(a,button){display:flex;align-items:center;min-height:48px;padding:0 13px;font-weight:500;font-size:16px;text-decoration:none;white-space:nowrap}
+header nav button{font-weight:700}
+@media(max-width:700px){header nav a:not(.keep){display:none}}
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome Icons CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css">
+/* the film: 600 frames, one long scroll */
+#film{position:relative;height:910vh;z-index:1}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--fg)}
+.scene{position:absolute;inset:0;padding:84px var(--g) 56px;display:flex;pointer-events:none}
+.scene :is(a,button){pointer-events:auto}
+.scene>div{width:min(470px,41vw);margin-block:auto}
+.scene p{color:var(--soft);margin-top:18px;font-size:clamp(17px,1.45vw,21px);line-height:1.55}
+.js .scene:not(#s0){visibility:hidden}
+#s0{align-items:flex-end}
+#s0>div{margin:0;width:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px 5vw;align-items:end}
+h1{font-size:clamp(46px,8vw,124px);line-height:.93}
+#s0 p{margin:0 0 20px}
+/* the strip still runs the film (keys: P plays, 1 to 7 jump) but visitors do not see it */
+.strip{visibility:hidden;position:absolute;inset:auto var(--g) 22px;display:flex;align-items:center;gap:14px;direction:ltr}
+.strip .play{flex:none;width:52px;height:52px;border-radius:14px;background:var(--fg);color:var(--ground);display:grid;place-items:center;padding:0}
+.strip svg{width:22px;height:22px;fill:currentColor}.strip .play .b,.strip .play.on .a{display:none}.strip .play.on .b{display:block}
+.clips{position:relative;flex:1;display:flex;gap:4px;height:52px}
+.clips button{flex:1;border-radius:9px;padding:0 10px;font-size:14px;font-weight:500;text-align:center;overflow:hidden;white-space:nowrap;box-shadow:inset 0 0 0 2px var(--fg)}
+.clips i{position:absolute;inset:-5px auto -5px 0;width:4px;margin-left:-2px;border-radius:4px;background:var(--fg);pointer-events:none;box-shadow:0 0 0 3px var(--ground)}
+.count{flex:none;width:104px;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;text-align:end}
+@media(max-width:760px){
+.scene{align-items:flex-end;padding-bottom:44px}.scene>div{width:100%;margin:0}
+#s0>div{grid-template-columns:minmax(0,1fr);gap:14px}.scene p{margin-top:12px}#s0 p{margin-bottom:16px}
+.clips button{font-size:0;padding:0}.count{width:auto;font-size:14px}}
+@media(max-height:560px){.scene p{font-size:15px}h1{font-size:44px}}
+
+/* projects */
+#work{background:var(--ink);padding-top:clamp(70px,10vw,150px)}
+.head{padding:0 var(--g) clamp(36px,5vw,70px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px 5vw;align-items:end}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.big{position:relative;color:#fff;background:var(--bg);border-radius:36px 36px 0 0;overflow:hidden;transform-origin:50% 0}
+.big .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 5vw;align-items:center;padding:clamp(48px,7vw,96px) var(--g);min-height:min(100vh,860px)}
+.big p{margin:18px 0 0;font-size:18px;max-width:34em}.big .row{margin-top:28px}
+.big ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:20px;font-weight:700;color:var(--ac)}
+.persp{perspective:1500px}
+.shot{border-radius:18px;overflow:hidden;background:#0008;box-shadow:0 0 0 7px #ffffff26,0 50px 80px -30px #000a;will-change:transform}
+.bar{display:flex;align-items:center;gap:7px;height:52px;padding:0 6px 0 16px;background:#0b0710;font-size:14px}
+.bar i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--red)}.bar i+i{background:var(--butter)}.bar i+i+i{background:var(--lilac)}
+.bar span{flex:1;padding:0 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#ffffffb8}
+.bar button{flex:none;min-height:44px;padding:0 16px;border-radius:12px;font-weight:700;color:var(--butter)}.bar button:hover{background:#ffffff14}
+.view{position:relative;aspect-ratio:1280/800;overflow:hidden;background:#0b0710}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.view iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;opacity:0;transition:opacity .6s}.view iframe.ok{opacity:1}
+.view .cover{position:absolute;inset:0;width:100%;cursor:pointer}.held .cover{display:none}
+.shot.held{transform:none!important;box-shadow:0 0 0 7px var(--butter),0 50px 80px -30px #000a}
+@media(max-width:760px){.view{aspect-ratio:390/600}}
+@media(min-width:900px) and (min-height:640px){.js .big{position:sticky;top:0}.big .in{min-height:100vh}}
+@media(max-width:860px){.big .in{grid-template-columns:minmax(0,1fr);min-height:0}.big .persp{order:-1}}
+
+#more{background:#1a1430;padding:clamp(70px,9vw,130px) 0;border-radius:36px 36px 0 0}
+.picker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:30px 4vw;align-items:center;padding:0 var(--g)}
+.names{display:grid}.names button{text-align:start;padding:13px 0;border-top:2px solid #ffffff2e;font-size:clamp(19px,1.9vw,25px);font-weight:700;line-height:1.3;color:#ffffffa6;transition:color .3s,padding .4s cubic-bezier(.22,1,.36,1)}
+.names button:hover{color:#fff}.names button[aria-pressed=true]{color:var(--butter);padding-inline-start:16px}
+.names span{display:none;font-size:16px;font-weight:400;line-height:1.5;color:#ffffffd1}.names [aria-pressed=true] span{display:block}
+.picker .row{margin-top:20px}
+@media(max-width:860px){.picker{grid-template-columns:minmax(0,1fr)}.picker .shot{order:-1}}
+
+/* what I do */
+#skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden;background:#2a0d0b}
+.side{padding:clamp(92px,9vw,130px) var(--g)}.side:first-child{background:#241806}.side:last-child{background:#2f0f0c}.side:first-child h2{color:var(--butter)}.side:last-child h2{color:var(--red)}
+.side li{padding:16px 0;border-top:2px solid #ffffff38}.side ul{margin-top:34px}
+.side b{display:block;font-size:21px;font-weight:700;line-height:1.35}
+@media(max-width:760px){#skills{grid-template-columns:minmax(0,1fr)}}
+
+/* jobs */
+#jobs{background:var(--ink);color:#fff;padding:clamp(96px,10vw,140px) var(--g)}
+.top{display:flex;align-items:center;gap:clamp(18px,3vw,40px);margin-bottom:clamp(34px,5vw,64px)}
+.top img{width:clamp(92px,13vw,180px);border-radius:28px;flex:none}
+.path{position:relative;list-style:none;margin:0;padding:0}
+#path>i{position:absolute;left:21px;top:20px;bottom:60px;width:6px;border-radius:6px;background:#ffffff30;transform-origin:50% 0}
+.job{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 5vw;padding:0 0 clamp(38px,4.4vw,60px) 78px}
+.job:last-child{padding-bottom:0}
+.job>b{position:absolute;left:0;top:-4px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:var(--ink);font-size:21px;font-weight:900}
+.job h3{font-size:clamp(24px,2.9vw,40px);line-height:1.1}
+.job h3 span{display:block;margin-top:8px;font-size:17px;font-weight:500;letter-spacing:0;line-height:1.4;color:var(--c)}
+.job p{max-width:52ch;color:#f3dfe3}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr);padding-left:66px}}
+
+/* contact: the blocks come back */
+#contact{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:56vh var(--g) 30px}
+#contact .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px 5vw;align-items:end}
+#contact .ways{margin-top:18px;display:grid;gap:2px;font-size:18px;font-weight:500}#contact .ways a{overflow-wrap:anywhere;padding:7px 0}
+footer{margin-top:34px;padding-top:16px;border-top:2px solid #ffffff38;font-size:15px}
+@media(max-width:760px){#contact .cols{grid-template-columns:minmax(0,1fr)}}
+
+/* no script, or less motion asked for: the film is laid out as a page */
+.calm #film,html:not(.js) #film{height:auto}
+.calm .stage,html:not(.js) .stage{position:static;height:auto;overflow:visible}
+.calm .scene,html:not(.js) .scene{position:relative;inset:auto;visibility:visible!important;padding-block:40px}
+.calm #s0,html:not(.js) #s0{min-height:100vh;padding-bottom:40px}
+.calm .scene:not(#s0),html:not(.js) .scene:not(#s0){background:var(--ink)}
+.calm .scene:not(#s0)>div,html:not(.js) .scene:not(#s0)>div{width:min(100%,640px)}
+.calm .strip,html:not(.js) .strip{display:none}.calm .big{position:relative!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
-<body class="dark-mode">
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
 
-    <!-- Professional Tech Preloader -->
-    <div id="preloader" class="preloader">
-        <div class="preloader-content">
-            <div class="preloader-logo">
-                <span class="logo-bracket">&lt;&nbsp;</span><span class="logo-name">Mohammed.Dev</span><span class="logo-bracket">&nbsp;/&gt;</span>
-            </div>
-            <div class="preloader-spinner-box">
-                <div class="preloader-ring"></div>
-                <div class="preloader-ring inner"></div>
-            </div>
-            <div class="preloader-bar-wrapper">
-                <div class="preloader-bar" id="preloaderBar"></div>
-            </div>
-            <div class="preloader-status">
-                <span id="preloaderText" class="preloader-text">Booting developer profile environment...</span>
-                <span id="preloaderPercent" class="preloader-percent">0%</span>
-            </div>
-        </div>
+<header>
+  <a class="me" href="#top">Raouf</a>
+  <nav>
+    <a href="#work">Projects</a>
+    <a href="#skills">What I do</a>
+    <a href="#jobs">Work</a>
+    <a class="keep" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section id="film">
+  <div class="stage">
+    <div class="scene" id="s0"><div>
+      <h1>Mohammed Abdelraouf</h1>
+      <div>
+        <p>Business information systems student at MTI University and web developer in Egypt. I learn how a business runs, then I build the software that runs it.</p>
+        <div class="row"><a class="btn" href="#work">See projects</a><a class="btn lite" href="#contact">Contact me</a></div>
+      </div></div></div>
+    <div class="scene"><div>
+      <h2>I start with the business</h2>
+      <p>Before any code, I find out who does what, where the money moves and which step slows everyone down. That becomes clear requirements, a data flow diagram and a table design.</p>
+    </div></div>
+    <div class="scene"><div>
+      <h2>I talk to customers every shift</h2>
+      <p>I work live chat at Teleperformance on the Talabat account: refunds, late orders, account problems. I know what annoys a customer, and I design around it.</p>
+    </div></div>
+    <div class="scene"><div>
+      <h2>I have worked in real estate</h2>
+      <p>At Bold Routes, a property brokerage in Cairo. A home is the biggest thing most people ever buy, so they need clear answers before anything else.</p>
+    </div></div>
+    <div class="scene"><div>
+      <h2>Then I write the code</h2>
+      <p>React, JavaScript and Node.js for the web, PHP and MySQL behind it, Flutter for mobile and Python for bots.</p>
+    </div></div>
+    <div class="scene"><div>
+      <h2>I keep the data safe</h2>
+      <p>In MTI-Study the tables are private, the browser can only call set functions, and an answer never leaves the database until the student has answered.</p>
+    </div></div>
+    <div class="scene"><div>
+      <h2>And I put it online</h2>
+      <p>Every project below is live at a real address. Open one and try it.</p>
+    </div></div>
+    <div class="strip">
+      <button class="play" id="play" type="button" aria-label="Play the film"><svg class="a" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+      <div class="clips" id="clips"></div>
+      <div class="count"><span id="fr">0</span> / 600</div>
     </div>
+  </div>
+</section>
 
-    <!-- Mouse Cursor Spotlight Effect -->
-    <div class="cursor-glow" id="cursorGlow"></div>
+<section id="work" class="solid">
+  <div class="head"><h2>Projects you can open now</h2>
+  <p>Each one is running in its frame. Press Try it to use it yourself.</p></div>
+  <div id="bigs"></div>
+</section>
+<section id="more" class="solid">
+  <div class="head"><h2>More builds</h2><p>Some are practice designs for famous brands, not work for those companies.</p></div>
+  <div class="picker"><div><div class="names" id="names"></div><div class="row"><a class="btn lite" id="openit" href="#">Open the site</a><a class="btn line" id="codeit" href="#">See the code</a></div></div><div class="shot" id="player"></div></div>
+</section>
 
-    <!-- Navigation Bar -->
-    <header class="navbar" id="navbar">
-        <div class="container nav-container">
-            <a href="#hero" class="nav-logo" id="navLogo">
-                <span class="logo-bracket">&lt;&nbsp;</span><span class="logo-name">Mohammed.Dev</span><span class="logo-bracket">&nbsp;/&gt;</span>
-            </a>
+<section id="skills" class="solid">
+  <div class="side"><h2>On the business side</h2><ul>
+    <li><b>Systems analysis</b><span>Requirements, DFDs, ERDs and process maps.</span></li>
+    <li><b>Customer service</b><span>Live chat under pressure, solving it on first contact.</span></li>
+    <li><b>Consultative sales</b><span>Laptops and PC builds matched to budget and use.</span></li>
+    <li><b>Sheets and tracking</b><span>Google Sheets with custom formulas.</span></li></ul></div>
+  <div class="side"><h2>On the code side</h2><ul>
+    <li><b>Front end</b><span>React, Vite, Tailwind CSS, GSAP, Lenis</span></li>
+    <li><b>Back end and data</b><span>Node.js, PHP, MySQL, Postgres, Supabase, Firebase</span></li>
+    <li><b>Mobile and bots</b><span>Flutter and Dart, Python for Discord bots</span></li>
+    <li><b>Video and design</b><span>Photoshop, Premiere Pro, CapCut, OBS Studio</span></li></ul></div>
+</section>
 
-            <div class="status-badge header-status">
-                <span class="status-dot"></span>
-                <span>Open for Opportunities</span>
-            </div>
+<section id="jobs" class="solid">
+  <div class="top"><img src="img/me.jpg" width="480" height="480" alt="Mohammed Abdelraouf"><h2>Where I have worked</h2></div>
+  <ol class="path" id="path"><i aria-hidden="true"></i>
+    <li class="job" style="--c:var(--lilac)"><b aria-hidden="true">1</b><h3>Mall Elbostan<span>9 months</span></h3><p>Laptop seller, then computer hardware and accessories. Three shops, three months in each.</p></li>
+    <li class="job" style="--c:var(--pink)"><b aria-hidden="true">2</b><h3>Kazyon Market<span>A month and a half</span></h3><p>Cashier: point of sale, balancing the drawer and stock counts.</p></li>
+    <li class="job" style="--c:var(--butter)"><b aria-hidden="true">3</b><h3>Teleperformance<span>6 months</span></h3><p>Customer service in a contact centre.</p></li>
+    <li class="job" style="--c:var(--leaf)"><b aria-hidden="true">4</b><h3>Bold Routes<span>Real estate</span></h3><p>Property brokerage in Cairo, working with people who are looking for a home.</p></li>
+    <li class="job" style="--c:var(--lilac)"><b aria-hidden="true">5</b><h3>Mindbridge<span>Talabat account</span></h3><p>Customer service for the food delivery app.</p></li>
+    <li class="job" style="--c:var(--red)"><b aria-hidden="true">6</b><h3>Teleperformance<span>Talabat account, where I am now</span></h3><p>Live chat support: refunds, delivery and account escalations.</p></li>
+  </ol>
+</section>
 
-            <nav class="nav-links" id="navLinks">
-                <a href="#about" class="nav-link"><i class="fa-solid fa-user text-accent-blue"></i> About</a>
-                <a href="#experience" class="nav-link"><i class="fa-solid fa-briefcase text-accent-purple"></i> Experience</a>
-                <a href="#skills" class="nav-link"><i class="fa-solid fa-code text-accent-blue"></i> Tech Stack</a>
-                <a href="#projects" class="nav-link"><i class="fa-solid fa-cubes text-accent-purple"></i> Projects</a>
-                <a href="#terminal-section" class="nav-link"><i class="fa-solid fa-terminal text-accent-blue"></i> CLI</a>
-                <a href="#contact" class="nav-link btn-nav-cta">Get in Touch</a>
-            </nav>
+<section id="contact">
+  <div class="cols"><h2>Have a business that needs software? Write to me.</h2>
+  <div><div class="row"><a class="btn" href="https://wa.me/201098539085">WhatsApp</a><button class="btn lite" id="copy" type="button">Copy email</button></div>
+  <div class="ways"><a href="mailto:mohammedabdelrouf85@gmail.com">mohammedabdelrouf85@gmail.com</a><a href="tel:+201098539085"><bdi dir="ltr">+20 109 853 9085</bdi></a><a href="https://github.com/mohammedabdelrouf85">github.com/mohammedabdelrouf85</a></div></div></div>
+  <footer>Mohammed Abdelraouf, Egypt, 2026</footer>
+</section>
+</main>
 
-            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </div>
-    </header>
-
-    <main>
-        <!-- HERO SECTION -->
-        <section class="hero-section" id="hero">
-            <div class="hero-bg-grid"></div>
-            <div class="container hero-container">
-                <div class="hero-content">
-                    <div class="hero-tag">
-                        <span class="pulse-icon"><i class="fa-solid fa-bolt"></i></span>
-                        <span>MIS Student @ MTI University & Back-End Developer</span>
-                    </div>
-
-                    <h1 class="hero-title">
-                        Hi, I'm <span class="gradient-text glow-text">Mohammed Abdelraouf</span>
-                    </h1>
-
-                    <p class="hero-subtitle">
-                        Bridging <span class="text-highlight-blue">Business Intelligence (MIS)</span> & <span class="text-highlight-purple">Back-End Web Development</span>
-                    </p>
-
-                    <p class="hero-description">
-                        Passionate tech specialist based in Egypt. Combining structured systems analysis, high-volume live customer chat operations (Teleperformance - Talabat Account), IT hardware expertise, and PHP/MySQL back-end engineering.
-                    </p>
-
-                    <div class="hero-ctas">
-                        <a href="#experience" class="btn btn-primary">
-                            <span>Explore Work & Experience</span>
-                            <i class="fa-solid fa-arrow-down-long"></i>
-                        </a>
-                        <a href="#contact" class="btn btn-secondary">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            <span>Get in Touch</span>
-                        </a>
-                        <button class="btn btn-ghost copy-btn" data-copy="mohammedabdelrouf85@gmail.com" title="Quick Copy Email">
-                            <i class="fa-regular fa-copy"></i>
-                            <span>Copy Email</span>
-                        </button>
-                    </div>
-
-                    <!-- Tech Stack Pills -->
-                    <div class="hero-tech-row">
-                        <span class="tech-row-label">Core Focus:</span>
-                        <div class="tech-row-pills">
-                            <span class="tech-pill"><i class="fa-solid fa-headset text-accent-purple"></i> Live Chat & CSAT</span>
-                            <span class="tech-pill"><i class="fa-solid fa-shield-halved text-accent-blue"></i> Cybersecurity</span>
-                            <span class="tech-pill"><i class="fa-solid fa-diagram-project text-accent-purple"></i> MIS Systems Analysis</span>
-                            <span class="tech-pill"><i class="fa-brands fa-python text-accent-blue"></i> Python</span>
-                            <span class="tech-pill"><i class="fa-brands fa-js text-accent-purple"></i> JavaScript</span>
-                            <span class="tech-pill"><i class="fa-brands fa-php text-accent-blue"></i> PHP</span>
-                            <span class="tech-pill"><i class="fa-solid fa-database text-accent-purple"></i> MySQL</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Hero Interactive Floating Window & Profile Card -->
-                <div class="hero-visual">
-                    <!-- Animated Profile Photo Card -->
-                    <div class="hero-profile-card glass-card reveal-on-scroll">
-                        <div class="profile-avatar-wrapper">
-                            <div class="profile-avatar-ring"></div>
-                            <div class="profile-avatar-img-box">
-                                <img src="prof_abdelraouf.jpg" alt="Mohammed Abdelraouf Profile Photo" class="profile-avatar-img">
-                            </div>
-                            <span class="avatar-status-dot" title="Active & Open for Opportunities"></span>
-                            <span class="avatar-floating-badge badge-top-left"><i class="fa-brands fa-php text-accent-blue"></i> PHP & MIS</span>
-                            <span class="avatar-floating-badge badge-bottom-right"><i class="fa-solid fa-headset text-accent-purple"></i> Talabat CSAT</span>
-                        </div>
-                        <div class="profile-meta-info text-center">
-                            <h3 class="profile-card-name">Mohammed Abdelraouf</h3>
-                            <p class="profile-card-title"><i class="fa-solid fa-code text-accent-blue"></i> MIS & Back-End Developer</p>
-                        </div>
-                    </div>
-
-                    <div class="code-window glass-card">
-                        <div class="code-header">
-                            <div class="window-controls">
-                                <span class="dot red"></span>
-                                <span class="dot yellow"></span>
-                                <span class="dot green"></span>
-                            </div>
-                            <span class="window-title"><i class="fa-solid fa-file-code"></i> profile.php</span>
-                            <span class="window-badge">PHP 8.2</span>
-                        </div>
-                        <div class="code-body">
-                            <pre><code><span class="keyword">&lt;?php</span>
-
-<span class="keyword">class</span> <span class="class-name">DeveloperProfile</span> {
-    <span class="keyword">public string</span> <span class="variable">$name</span> = <span class="string">"Mohammed Abdelraouf"</span>;
-    <span class="keyword">public string</span> <span class="variable">$location</span> = <span class="string">"Egypt"</span>;
-    <span class="keyword">public string</span> <span class="variable">$education</span> = <span class="string">"Business Admin (MIS) @ MTI"</span>;
-    
-    <span class="keyword">public array</span> <span class="variable">$activeRoles</span> = [
-        <span class="string">"Live Chat Support Specialist @ Teleperformance"</span>,
-        <span class="string">"Aspiring Back-End PHP Developer"</span>,
-        <span class="string">"Cybersecurity Learner"</span>
-    ];
-
-    <span class="keyword">public function</span> <span class="function-name">getMission</span>(): <span class="keyword">string</span> {
-        <span class="keyword">return</span> <span class="string">"Optimizing user experience & backend systems."</span>;
-    }
+<script>
+{ // words first: projects work even if no library loads
+const P='https://mohammedabdelrouf85.github.io/',G='https://github.com/mohammedabdelrouf85/';
+const bigs=[
+ {n:'MTI-Study',i:'mti',p:'proto/mti/',u:P+'mti-study/',g:'mti-study',bg:'#1c1e58',ac:'#ffe291',t:['React','Vite','Supabase','Postgres'],
+  en:'A free study site for third-year students at MTI University: lessons, flashcards, exams, duels between classmates and a plan for the night before. In Arabic and English.'},
+ {n:'Health Vibe AI',i:'health',p:'proto/health/',o:'Open the prototype',u:'proto/health/',g:'Health-Vibe',bg:'#062e2d',ac:'#7ff0dc',t:['Node.js','Firebase','Flutter','Python'],
+  en:'Respiratory assessment where a doctor reviews every case before the patient gets a report. A team project with accounts for patients, doctors and clinics. The model is trained on synthetic data and has not been clinically validated.'},
+ {n:'Heroes Gym',i:'heroes',p:P+'Heros/',u:P+'Heros/',g:'Heros',bg:'#1d1330',ac:'#c7adff',t:['JavaScript','GSAP','ScrollTrigger','Lenis'],
+  en:'An Arabic site for a gym in Giza: training zones, memberships, VIP services and supplements, with a layered opening scene and smooth scrolling throughout.'},
+ {n:'MathLoop',i:'math',p:'proto/math/',u:P+'MathLoop/',g:'MathLoop',bg:'#0a1b29',ac:'#5fe8c0',t:['React','Vite','Tailwind CSS','Framer Motion'],
+  en:'An endless mental maths game against the clock. Streaks, coins and power-ups keep it moving, and it gets harder as you improve.'}];
+const cards=[
+ ['Art Corner','art','art-corner','A bilingual café site with a filterable menu and jazz generated in the browser.'],
+ ['Prof. Dr. Abdelraouf Ramadan','prof','Abdelraouf-Ramadan-','An academic site with a searchable list of research papers.'],
+ ['Barger King','burger','BargerKing','Practice build: an Arabic burger restaurant page.'],
+ ['Dairy Milk','dairy','Dairy-Milk','Practice build: a chocolate brand page in React.'],
+ ['Mac Masr','mac','MacMasr','Practice build: a fast-food ordering page in Arabic.'],
+ ['Gaming Zone','gaming','Gaming-Zone','The first site I made, in September 2025.']];
+const $=i=>document.getElementById(i);
+$('bigs').innerHTML=bigs.map(b=>`<article class="big" style="--bg:${b.bg};--ac:${b.ac}"><div class="in"><div><h3 dir="ltr" style="text-align:start"><bdi>${b.n}</bdi></h3><p >${b.en}</p><ul>${b.t.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn lite" href="${b.u}" >${b.o||'Open the site'}</a><a class="btn line" href="${G+b.g}" >See the code</a></div></div><div class="persp"><div class="shot" data-n="${b.n}" data-i="${b.i}" data-p="${b.p}" data-u="${b.u}"></div></div></div></article>`).join('');
+$('names').innerHTML=cards.map((c,i)=>`<button type="button" aria-pressed="${!i}">${c[0]}<span>${c[3]}</span></button>`).join('');
+const show=i=>{const c=cards[i],p=$('player');[...$('names').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));Object.assign(p.dataset,{n:c[0],i:c[1],p:P+c[2]+'/',u:P+c[2]+'/'});$('openit').href=P+c[2]+'/';$('codeit').href=G+c[2];window.device?.(p)};
+[...$('names').children].forEach((b,i)=>b.onclick=()=>show(i));show(0);
+const clips=['Name','Business','Customers','Property','Code','Data','Online'];
+$('clips').innerHTML=clips.map(c=>`<button type="button" aria-label="${c}">${c}</button>`).join('')+'<i></i>';
+$('copy').onclick=async()=>{const b=$('copy');let ok=true;try{await navigator.clipboard.writeText('mohammedabdelrouf85@gmail.com')}catch{ok=false}
+ b.textContent=ok?'Copied':'Copy it below';setTimeout(()=>b.textContent='Copy email',1800)};
 }
-
-<span class="variable">$dev</span> = <span class="keyword">new</span> <span class="class-name">DeveloperProfile</span>();
-<span class="keyword">echo</span> <span class="variable">$dev</span>-><span class="function-name">getMission</span>();
-</code></pre>
-                        </div>
-                        <div class="code-footer">
-                            <span class="status-ok"><i class="fa-solid fa-check-circle"></i> Compiled successfully</span>
-                            <span class="execution-time"><i class="fa-solid fa-stopwatch"></i> 12ms</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- IMPACT & KEY STATS BAR -->
-        <section class="stats-section">
-            <div class="container">
-                <div class="stats-grid glass-card reveal-on-scroll">
-                    <div class="stat-item">
-                        <div class="stat-icon blue-glow"><i class="fa-solid fa-code-commit"></i></div>
-                        <div class="stat-info">
-                            <h3 class="stat-number" data-target="7">0<span>+</span></h3>
-                            <p class="stat-label">Projects & Apps Built</p>
-                        </div>
-                    </div>
-                    
-                    <div class="stat-item">
-                        <div class="stat-icon purple-glow"><i class="fa-solid fa-briefcase"></i></div>
-                        <div class="stat-info">
-                            <h3 class="stat-number" data-target="2">0<span>+</span></h3>
-                            <p class="stat-label">Years Learning & Work</p>
-                        </div>
-                    </div>
-
-                    <div class="stat-item">
-                        <div class="stat-icon blue-glow"><i class="fa-solid fa-headset"></i></div>
-                        <div class="stat-info">
-                            <h3 class="stat-number" data-target="98">0<span>%</span></h3>
-                            <p class="stat-label">CSAT Satisfaction Score</p>
-                        </div>
-                    </div>
-
-                    <div class="stat-item">
-                        <div class="stat-icon purple-glow"><i class="fa-solid fa-microchip"></i></div>
-                        <div class="stat-info">
-                            <h3 class="stat-number" data-target="500">0<span>+</span></h3>
-                            <p class="stat-label">Tech & Spec Consultations</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ABOUT ME SECTION -->
-        <section class="about-section section-padding" id="about">
-            <div class="container">
-                <div class="section-header text-center">
-                    <span class="section-subtitle">BACKGROUND & OBJECTIVES</span>
-                    <h2 class="section-title">About <span class="gradient-text">Mohammed</span></h2>
-                    <div class="section-line"></div>
-                </div>
-
-                <div class="about-grid">
-                    <div class="about-card main-bio glass-card">
-                        <div class="bio-header-row">
-                            <div class="bio-avatar-frame">
-                                <div class="bio-avatar-ring"></div>
-                                <img src="prof_abdelraouf.jpg" alt="Mohammed Abdelraouf Profile" class="bio-avatar-img">
-                            </div>
-                            <div class="bio-header-text">
-                                <div class="bio-icon">
-                                    <i class="fa-solid fa-laptop-code text-accent-blue"></i>
-                                </div>
-                                <h3>Business Intelligence Meets Technical Execution</h3>
-                            </div>
-                        </div>
-                        <p>
-                            I am a Management Information Systems (MIS) student at MTI University in Egypt, fascinated by the intersection of <strong>business workflow analysis</strong> and <strong>back-end software engineering</strong>.
-                        </p>
-                        <p>
-                            Through my daily work at <strong>Teleperformance (Talabat Account)</strong>, I interact with hundreds of users in real time under strict SLAs. This high-volume environment sharpens my problem-solving ability, critical empathy, and deep understanding of consumer tech workflows.
-                        </p>
-                        <p>
-                            Simultaneously, my background in IT hardware consultation at Mall Elbostan gives me a solid foundation in modern computing architecture - from budget optimization to custom gaming & workstation specs.
-                        </p>
-                    </div>
-
-                    <div class="about-highlights-grid">
-                        <div class="highlight-card glass-card">
-                            <div class="h-icon"><i class="fa-solid fa-graduation-cap text-accent-purple"></i></div>
-                            <h4>MIS @ MTI University</h4>
-                            <p>Systems analysis, business processes, database design & data structuring.</p>
-                        </div>
-
-                        <div class="highlight-card glass-card">
-                            <div class="h-icon"><i class="fa-solid fa-headset text-accent-blue"></i></div>
-                            <h4>Live Chat & Support Operations</h4>
-                            <p>Proven track record of driving top CSAT (Customer Satisfaction) and FCR (First Contact Resolution).</p>
-                        </div>
-
-                        <div class="highlight-card glass-card">
-                            <div class="h-icon"><i class="fa-solid fa-microchip text-accent-purple"></i></div>
-                            <h4>Hardware & Systems Specs</h4>
-                            <p>Consultative expert in PC components, laptop spec matching, and hardware troubleshooting.</p>
-                        </div>
-
-                        <div class="highlight-card glass-card">
-                            <div class="h-icon"><i class="fa-solid fa-user-shield text-accent-blue"></i></div>
-                            <h4>Cybersecurity & Back-End</h4>
-                            <p>Hands-on practice with PHP, MySQL queries, secure coding principles, and Linux environments.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- WORK EXPERIENCE SECTION -->
-        <section class="experience-section section-padding" id="experience">
-            <div class="container">
-                <div class="section-header text-center">
-                    <span class="section-subtitle">CAREER JOURNEY</span>
-                    <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
-                    <div class="section-line"></div>
-                </div>
-
-                <div class="timeline">
-                    <!-- Experience 1 -->
-                    <div class="timeline-item left">
-                        <div class="timeline-dot glow-dot-blue">
-                            <i class="fa-solid fa-headset"></i>
-                        </div>
-                        <div class="timeline-content glass-card">
-                            <div class="timeline-header">
-                                <span class="company-badge"><i class="fa-solid fa-building"></i> Teleperformance</span>
-                                <span class="timeline-date"><i class="fa-regular fa-calendar"></i> Feb 2026 - Present</span>
-                            </div>
-                            <h3 class="role-title">Live Chat Agent & Customer Support Specialist</h3>
-                            <span class="account-tag"><i class="fa-solid fa-utensils"></i> Talabat Account</span>
-                            <p class="role-description">
-                                Handling real-time, high-pressure live chat communications for one of the Middle East's premier food & quick-commerce platforms. 
-                            </p>
-                            <ul class="role-bullets">
-                                <li><i class="fa-solid fa-check text-accent-blue"></i> Consistently exceeding KPIs in <strong>CSAT (Customer Satisfaction Score)</strong> and <strong>FCR (First Contact Resolution)</strong>.</li>
-                                <li><i class="fa-solid fa-check text-accent-blue"></i> Managing multi-task live chat interfaces under fast-paced operational SLAs.</li>
-                                <li><i class="fa-solid fa-check text-accent-blue"></i> Resolving complex refund, delivery, and user account escalations with calm empathy and rapid problem-solving.</li>
-                            </ul>
-                            <div class="timeline-tags">
-                                <span class="tag">Live Chat CRM</span>
-                                <span class="tag">CSAT Optimization</span>
-                                <span class="tag">FCR Mastery</span>
-                                <span class="tag">SLA Management</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Experience 2 -->
-                    <div class="timeline-item right">
-                        <div class="timeline-dot glow-dot-purple">
-                            <i class="fa-solid fa-laptop"></i>
-                        </div>
-                        <div class="timeline-content glass-card">
-                            <div class="timeline-header">
-                                <span class="company-badge"><i class="fa-solid fa-store"></i> Mall Elbostan</span>
-                                <span class="timeline-date"><i class="fa-regular fa-calendar"></i> Jun 2025 - Dec 2025</span>
-                            </div>
-                            <h3 class="role-title">IT Hardware & Laptop Sales Specialist</h3>
-                            <p class="role-description">
-                                Served as a technical sales consultant in Egypt's renowned tech hub, advising customers on PC architecture, laptop specs, and custom workstation builds.
-                            </p>
-                            <ul class="role-bullets">
-                                <li><i class="fa-solid fa-check text-accent-purple"></i> Guided clients on CPU/GPU choices, RAM expansion, NVMe storage, and cooling solutions tailored for video editing, 3D rendering, and competitive gaming.</li>
-                                <li><i class="fa-solid fa-check text-accent-purple"></i> Conducted on-site diagnostics, hardware testing, and budget optimization for university students and professionals.</li>
-                                <li><i class="fa-solid fa-check text-accent-purple"></i> Boosted customer satisfaction by recommending durable, cost-effective hardware builds.</li>
-                            </ul>
-                            <div class="timeline-tags">
-                                <span class="tag">PC Hardware Specs</span>
-                                <span class="tag">Consultative Sales</span>
-                                <span class="tag">Budget Optimization</span>
-                                <span class="tag">Technical Diagnostics</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Experience 3 -->
-                    <div class="timeline-item left">
-                        <div class="timeline-dot glow-dot-blue">
-                            <i class="fa-solid fa-cash-register"></i>
-                        </div>
-                        <div class="timeline-content glass-card">
-                            <div class="timeline-header">
-                                <span class="company-badge"><i class="fa-solid fa-cart-shopping"></i> Kazyon Market</span>
-                                <span class="timeline-date"><i class="fa-regular fa-calendar"></i> Jan 2025 - Mar 2025</span>
-                            </div>
-                            <h3 class="role-title">Cashier & Retail Customer Operations</h3>
-                            <p class="role-description">
-                                Executed daily POS transactions, cash management, and inventory reconciliation in a fast-paced retail supermarket chain.
-                            </p>
-                            <ul class="role-bullets">
-                                <li><i class="fa-solid fa-check text-accent-blue"></i> Maintained high transactional accuracy and drawer balancing during peak rush hours.</li>
-                                <li><i class="fa-solid fa-check text-accent-blue"></i> Strengthened foundational customer relation skills, active listening, and inventory flow control.</li>
-                            </ul>
-                            <div class="timeline-tags">
-                                <span class="tag">POS Systems</span>
-                                <span class="tag">Cash Handling</span>
-                                <span class="tag">Inventory Flow</span>
-                                <span class="tag">Customer Relations</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SKILLS & TECH MATRIX SECTION -->
-        <section class="skills-section section-padding" id="skills">
-            <div class="container">
-                <div class="section-header text-center">
-                    <span class="section-subtitle">CAPABILITIES & TOOLKIT</span>
-                    <h2 class="section-title">Skills & <span class="gradient-text">Tech Matrix</span></h2>
-                    <div class="section-line"></div>
-                </div>
-
-                <!-- Skill Filter Tabs -->
-                <div class="filter-tabs">
-                    <button class="filter-btn active" data-filter="all">All Skills</button>
-                    <button class="filter-btn" data-filter="tech">Technical & Software</button>
-                    <button class="filter-btn" data-filter="operations">Operations & Soft Skills</button>
-                    <button class="filter-btn" data-filter="mis">MIS & Systems</button>
-                </div>
-
-                <div class="skills-grid">
-                    <!-- Technical Skill 1 -->
-                    <div class="skill-card glass-card" data-category="tech">
-                        <div class="skill-head">
-                            <div class="skill-icon-wrapper blue-glow">
-                                <i class="fa-brands fa-php"></i>
-                            </div>
-                            <div class="skill-title-box">
-                                <h3>PHP Back-End Development</h3>
-                                <span class="skill-level">Intermediate / Learning</span>
-                            </div>
-                        </div>
-                        <p class="skill-desc">OOP concepts, RESTful API structures, server-side scripting, form validation, session management.</p>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar blue-fill" style="width: 75%;"></div>
-                        </div>
-                    </div>
-
-                    <!-- Technical Skill 2 -->
-                    <div class="skill-card glass-card" data-category="tech mis">
-                        <div class="skill-head">
-                            <div class="skill-icon-wrapper purple-glow">
-                                <i class="fa-solid fa-database"></i>
-                            </div>
-                            <div class="skill-title-box">
-                                <h3>MySQL & Relational Databases</h3>
-                                <span class="skill-level">Intermediate</span>
-                            </div>
-                        </div>
-                        <p class="skill-desc">Database normalization, SQL queries (SELECT, JOIN, GROUP BY), relational schema design, indexes.</p>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar purple-fill" style="width: 80%;"></div>
-                        </div>
-                    </div>
-
-                    <!-- MIS Systems Analysis -->
-                    <div class="skill-card glass-card" data-category="mis">
-                        <div class="skill-head">
-                            <div class="skill-icon-wrapper blue-glow">
-                                <i class="fa-solid fa-diagram-project"></i>
-                            </div>
-                            <div class="skill-title-box">
-                                <h3>MIS & Systems Analysis</h3>
-                                <span class="skill-level">Academic & Applied</span>
-                            </div>
-                        </div>
-                        <p class="skill-desc">ERD modeling, Data Flow Diagrams (DFD), requirements gathering, business process mapping.</p>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar blue-fill" style="width: 85%;"></div>
-                        </div>
-                    </div>
-
-                    <!-- Cybersecurity -->
-                    <div class="skill-card glass-card" data-category="tech">
-                        <div class="skill-head">
-                            <div class="skill-icon-wrapper purple-glow">
-                                <i class="fa-solid fa-shield-halved"></i>
-                            </div>
-                            <div class="skill-title-box">
-                                <h3>Cybersecurity Fundamentals</h3>
-                                <span class="skill-level">Enthusiast / Learner</span>
-                            </div>
-                        </div>
-                        <p class="skill-desc">OWASP Top 10 awareness, SQL Injection prevention, network protocols (HTTP/HTTPS, TCP/IP), Linux commands.</p>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar purple-fill" style="width: 70%;"></div>
-                        </div>
-                    </div>
-
-                    <!-- Live Chat Operations -->
-                    <div class="skill-card glass-card" data-category="operations">
-                        <div class="skill-head">
-                            <div class="skill-icon-wrapper blue-glow">
-                                <i class="fa-solid fa-comments"></i>
-                            </div>
-                            <div class="skill-title-box">
-                                <h3>Live Chat & CSAT Operations</h3>
-                                <span class="skill-level">Expert / Active Role</span>
-                            </div>
-                        </div>
-                        <p class="skill-desc">High-speed live chat handling, empathy-driven response writing, dispute de-escalation, CSAT/FCR metrics.</p>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar blue-fill" style="width: 95%;"></div>
-                        </div>
-                    </div>
-
-                    <!-- Hardware Consultation -->
-                    <div class="skill-card glass-card" data-category="operations tech">
-                        <div class="skill-head">
-                            <div class="skill-icon-wrapper purple-glow">
-                                <i class="fa-solid fa-microchip"></i>
-                            </div>
-                            <div class="skill-title-box">
-                                <h3>IT Hardware & PC Assembly</h3>
-                                <span class="skill-level">Advanced</span>
-                            </div>
-                        </div>
-                        <p class="skill-desc">Laptop/Desktop hardware architecture, CPU/GPU benchmarking, thermal management, hardware troubleshooting.</p>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar purple-fill" style="width: 90%;"></div>
-                        </div>
-                    </div>
-
-                    <!-- Photo & Video Editing -->
-                    <div class="skill-card glass-card" data-category="tech">
-                        <div class="skill-head">
-                            <div class="skill-icon-wrapper blue-glow">
-                                <i class="fa-solid fa-photo-film"></i>
-                            </div>
-                            <div class="skill-title-box">
-                                <h3>Photo & Video Editing</h3>
-                                <span class="skill-level">Practitioner</span>
-                            </div>
-                        </div>
-                        <p class="skill-desc">Adobe Photoshop, Premiere Pro, Canva graphics creation, video trimming, visual asset design.</p>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar blue-fill" style="width: 78%;"></div>
-                        </div>
-                    </div>
-
-                    <!-- Soft Skills -->
-                    <div class="skill-card glass-card" data-category="operations">
-                        <div class="skill-head">
-                            <div class="skill-icon-wrapper purple-glow">
-                                <i class="fa-solid fa-brain"></i>
-                            </div>
-                            <div class="skill-title-box">
-                                <h3>Critical Problem Solving</h3>
-                                <span class="skill-level">Core Competency</span>
-                            </div>
-                        </div>
-                        <p class="skill-desc">Root-cause analysis, fast adaptability under stress, active listening, consultative recommendation.</p>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar purple-fill" style="width: 92%;"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROJECTS & LEARNING HUB -->
-        <section class="projects-section section-padding" id="projects">
-            <div class="container">
-                <div class="section-header text-center">
-                    <span class="section-subtitle">PRACTICAL PROJECTS & LABS</span>
-                    <h2 class="section-title">Projects & <span class="gradient-text">Learning Hub</span></h2>
-                    <div class="section-line"></div>
-                </div>
-
-                <!-- Project Filter Buttons -->
-                <div class="filter-tabs" id="projectFilter">
-                    <button class="p-filter-btn active" data-pfilter="all">All Projects</button>
-                    <button class="p-filter-btn" data-pfilter="apps">Apps & Mobile</button>
-                    <button class="p-filter-btn" data-pfilter="web">Web & Systems</button>
-                </div>
-
-                <div class="projects-grid">
-                    <!-- PROJECT 1: Heroes Gym (MOST IMPORTANT PROJECT - أهم مشروع) -->
-                    <div class="project-card glass-card featured-project-card reveal-on-scroll" data-pcategory="web">
-                        <div class="featured-ribbon"><i class="fa-solid fa-star"></i> Most Important Project</div>
-                        <div class="project-header-bar">
-                            <div class="p-badge star-badge"><i class="fa-solid fa-dumbbell"></i> Heroes Gym</div>
-                            <div class="p-links">
-                                <a href="https://mohammedabdelrouf85.github.io/Heros/" target="_blank" class="p-icon-btn" title="Live Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                                <a href="https://github.com/mohammedabdelrouf85/Heros" target="_blank" class="p-icon-btn" title="View Source Code"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-cover-box">
-                            <img src="Heros.png" alt="Heroes Gym Preview" class="project-cover-img">
-                        </div>
-                        <h3 class="project-title">Heroes Gym - Premium Fitness Center</h3>
-                        <div class="project-date-tag"><i class="fa-regular fa-calendar-alt"></i> Uploaded: Aug 2026</div>
-                        <p class="project-desc">
-                            A highly dynamic and interactive landing page for Heroes Gym. Features modern web design with GSAP animations, Lenis smooth scrolling, and custom UI components to create a premium user experience tailored for fitness enthusiasts.
-                        </p>
-                        <div class="project-tags">
-                            <span>HTML5 & CSS3</span>
-                            <span>JavaScript</span>
-                            <span>GSAP & Lenis</span>
-                            <span>Responsive Design</span>
-                        </div>
-                    </div>
-
-                    <!-- PROJECT 2: Prof. Dr. Abdelraouf Ramadan Academic & Research Portfolio -->
-                    <div class="project-card glass-card featured-project-card reveal-on-scroll" data-pcategory="web">
-                        <div class="featured-ribbon green-ribbon"><i class="fa-solid fa-graduation-cap"></i> Academic Platform</div>
-                        <div class="project-header-bar">
-                            <div class="p-badge green-badge"><i class="fa-solid fa-wheat-awn"></i> Agricultural Research</div>
-                            <div class="p-links">
-                                <a href="https://mohammedabdelrouf85.github.io/Abdelraouf-Ramadan-/" target="_blank" class="p-icon-btn" title="Live Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                                <a href="https://github.com/mohammedabdelrouf85/Abdelraouf-Ramadan-" target="_blank" class="p-icon-btn" title="View Source Code"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-cover-box">
-                            <img src="abdelraouf_portfolio_preview.png" alt="Prof. Dr. Abdelraouf Ramadan Portfolio Preview" class="project-cover-img">
-                        </div>
-                        <h3 class="project-title">Abdelraouf Ramadan</h3>
-                        <div class="project-date-tag"><i class="fa-regular fa-calendar-alt"></i> Uploaded: Aug 5, 2026</div>
-                        <p class="project-desc">
-                            A high-performance, responsive academic portfolio website engineered for Prof. Dr. Abdelraouf Ramadan (Professor of Agricultural Engineering & Water Management at NRC, Egypt). Features interactive search & pagination across 117 research papers, media showcases, and academic metrics integration.
-                        </p>
-                        <div class="project-tags">
-                            <span>HTML5 & CSS3</span>
-                            <span>Vanilla JavaScript</span>
-                            <span>Academic Repository</span>
-                            <span>Paper Filter Engine</span>
-                            <span>GitHub Pages</span>
-                        </div>
-                    </div>
-
-
-                    <!-- PROJECT 4: Burger King Landing Page -->
-                    <div class="project-card glass-card reveal-on-scroll" data-pcategory="web">
-                        <div class="project-header-bar">
-                            <div class="p-badge purple-badge"><i class="fa-solid fa-burger"></i> Restaurant UI</div>
-                            <div class="p-links">
-                                <a href="https://mohammedabdelrouf85.github.io/BargerKing/" target="_blank" class="p-icon-btn" title="Live Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                                <a href="https://github.com/mohammedabdelrouf85/BargerKing" target="_blank" class="p-icon-btn" title="View Source Code"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-cover-box">
-                            <img src="burger_king_preview.png" alt="Burger King UI Preview" class="project-cover-img">
-                        </div>
-                        <h3 class="project-title">Burger King Landing Page</h3>
-                        <div class="project-date-tag"><i class="fa-regular fa-calendar-alt"></i> Added: Aug 2026</div>
-                        <p class="project-desc">
-                            A modern, vibrant, and fully responsive landing page interface for a burger restaurant. Features attractive food photography layouts, engaging call-to-actions, and clean web architecture.
-                        </p>
-                        <div class="project-tags">
-                            <span>HTML5 & CSS3</span>
-                            <span>JavaScript</span>
-                            <span>Restaurant UI</span>
-                            <span>GitHub Pages</span>
-                        </div>
-                    </div>
-
-                    <!-- PROJECT 5: Gaming Zone Portal -->
-                    <div class="project-card glass-card reveal-on-scroll" data-pcategory="web">
-                        <div class="project-header-bar">
-                            <div class="p-badge blue-badge"><i class="fa-solid fa-gamepad"></i> First Programming Project</div>
-                            <div class="p-links">
-                                <a href="https://mohammedabdelrouf85.github.io/Gaming-Zone/" target="_blank" class="p-icon-btn" title="Live Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                                <a href="https://github.com/mohammedabdelrouf85/Gaming-Zone" target="_blank" class="p-icon-btn" title="View Source Code"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-cover-box">
-                            <img src="gaming_zonee_preview.png" alt="Gaming Zone Preview" class="project-cover-img">
-                        </div>
-                        <h3 class="project-title">Gaming Zone Portal</h3>
-                        <div class="project-date-tag"><i class="fa-regular fa-calendar-alt"></i> Released: Sep 24, 2025</div>
-                        <p class="project-desc">
-                            My first web programming project! An interactive gaming portal built and deployed live on GitHub Pages. Features dynamic gaming content layout, modern UI cards, and responsive web design.
-                        </p>
-                        <div class="project-tags">
-                            <span>HTML5 & CSS3</span>
-                            <span>JavaScript</span>
-                            <span>Gaming Portal</span>
-                            <span>GitHub Pages</span>
-                        </div>
-                    </div>
-
-                    <!-- PROJECT 6: Cadbury Dairy Milk Web Experience -->
-                    <div class="project-card glass-card featured-project-card reveal-on-scroll" data-pcategory="web apps">
-                        <div class="featured-ribbon purple-ribbon"><i class="fa-solid fa-cookie-bite"></i> Luxury Brand Showcase</div>
-                        <div class="project-header-bar">
-                            <div class="p-badge purple-badge"><i class="fa-solid fa-cube"></i> Cadbury Dairy Milk</div>
-                            <div class="p-links">
-                                <a href="https://mohammedabdelrouf85.github.io/Dairy-Milk/" target="_blank" class="p-icon-btn" title="Live Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                                <a href="https://github.com/mohammedabdelrouf85/Dairy-Milk" target="_blank" class="p-icon-btn" title="View Source Code"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-cover-box">
-                            <img src="dairy_milk_preview.png" alt="Cadbury Dairy Milk Web Experience Preview" class="project-cover-img">
-                        </div>
-                        <h3 class="project-title">Cadbury Dairy Milk Experience</h3>
-                        <div class="project-date-tag"><i class="fa-regular fa-calendar-alt"></i> Uploaded: Aug 6, 2026</div>
-                        <p class="project-desc">
-                            A luxury interactive brand web application built with React 18, Vite, and Tailwind CSS. Features dynamic chocolate bar customizer, rich animated showcase components, interactive taste profile selectors, and premium UI micro-interactions.
-                        </p>
-                        <div class="project-tags">
-                            <span>React 18</span>
-                            <span>Vite</span>
-                            <span>Tailwind CSS</span>
-                            <span>Framer Motion</span>
-                            <span>Interactive UI</span>
-                            <span>GitHub Pages</span>
-                        </div>
-                    </div>
-
-                    <!-- PROJECT 7: MathLoop - Infinite Mental Math Arcade -->
-                    <div class="project-card glass-card featured-project-card reveal-on-scroll" data-pcategory="apps web">
-                        <div class="featured-ribbon blue-ribbon"><i class="fa-solid fa-calculator"></i> Mental Math Arcade</div>
-                        <div class="project-header-bar">
-                            <div class="p-badge blue-badge"><i class="fa-solid fa-infinity"></i> MathLoop Game</div>
-                            <div class="p-links">
-                                <a href="https://mohammedabdelrouf85.github.io/MathLoop/" target="_blank" class="p-icon-btn" title="Live Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                                <a href="https://github.com/mohammedabdelrouf85/MathLoop" target="_blank" class="p-icon-btn" title="View Source Code"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-cover-box project-gallery-box">
-                            <img src="mathloop_preview.png" alt="MathLoop Main Interface" class="project-cover-img gallery-img active" id="mathloopImg1">
-                            <img src="mathloop_gameplay.png" alt="MathLoop Active Gameplay" class="project-cover-img gallery-img" id="mathloopImg2" style="display:none;">
-                            <div class="gallery-controls">
-                                <button type="button" class="gallery-dot active" onclick="toggleMathloopImg(1, this)" title="Main Menu Screenshot"></button>
-                                <button type="button" class="gallery-dot" onclick="toggleMathloopImg(2, this)" title="Gameplay Screenshot"></button>
-                            </div>
-                        </div>
-                        <h3 class="project-title">MathLoop - Infinite Mental Math Game</h3>
-                        <div class="project-date-tag"><i class="fa-regular fa-calendar-alt"></i> Uploaded: Aug 4, 2026</div>
-                        <p class="project-desc">
-                            An infinite, adaptive mental math puzzle game built with React 18, Vite, Tailwind CSS, and Framer Motion. Players solve equations under time pressure, triggering hyperdrive fire modes, earning coins, and climbing global ranks.
-                        </p>
-                        <div class="project-tags">
-                            <span>React 18</span>
-                            <span>Vite</span>
-                            <span>Tailwind CSS</span>
-                            <span>Framer Motion</span>
-                            <span>Mental Math Engine</span>
-                            <span>GitHub Pages</span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- INTERACTIVE TERMINAL CLI SECTION -->
-        <section class="terminal-section section-padding" id="terminal-section">
-            <div class="container">
-                <div class="section-header text-center">
-                    <span class="section-subtitle">INTERACTIVE DEVELOPER EXPERIENCE</span>
-                    <h2 class="section-title">Developer <span class="gradient-text">CLI Terminal</span></h2>
-                    <p class="section-intro-text">
-                        Type commands or click quick shortcuts below to interact with Mohammed's profile directly in a simulated terminal environment!
-                    </p>
-                    <div class="section-line"></div>
-                </div>
-
-                <div class="terminal-wrapper glass-card">
-                    <div class="terminal-topbar">
-                        <div class="terminal-buttons">
-                            <span class="t-btn red"></span>
-                            <span class="t-btn yellow"></span>
-                            <span class="t-btn green"></span>
-                        </div>
-                        <div class="terminal-title"><i class="fa-solid fa-terminal"></i> mohammed@dev-portfolio ~ (bash)</div>
-                        <div class="terminal-status"><span class="pulse-green">ΓùÅ</span> ONLINE</div>
-                    </div>
-
-                    <!-- Terminal Quick Command Shortcuts -->
-                    <div class="terminal-shortcuts">
-                        <span class="shortcut-label">Quick Commands:</span>
-                        <button class="btn-shortcut" data-cmd="help"><code>help</code></button>
-                        <button class="btn-shortcut" data-cmd="about"><code>about</code></button>
-                        <button class="btn-shortcut" data-cmd="skills"><code>skills</code></button>
-                        <button class="btn-shortcut" data-cmd="contact"><code>contact</code></button>
-                        <button class="btn-shortcut" data-cmd="clear"><code>clear</code></button>
-                    </div>
-
-                    <div class="terminal-screen" id="terminalScreen">
-                        <div class="terminal-line welcome-msg">
-                            Welcome to Mohammed Abdelraouf's Interactive Terminal v1.0.0
-                        </div>
-                        <div class="terminal-line welcome-sub">
-                            Type <span class="cmd-text">'help'</span> to see available commands or click the shortcut buttons above.
-                        </div>
-                        <div class="terminal-output" id="terminalOutput"></div>
-
-                        <!-- Active Input Line -->
-                        <div class="terminal-input-row">
-                            <span class="prompt-user">guest@mohammed-dev</span>:<span class="prompt-path">~</span>$&nbsp;
-                            <input type="text" id="terminalInput" class="terminal-input" autocomplete="off" spellcheck="false" placeholder="Type a command (e.g. help, skills, contact)...">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT SECTION -->
-        <section class="contact-section section-padding" id="contact">
-            <div class="container">
-                <div class="section-header text-center">
-                    <span class="section-subtitle">LET'S CONNECT</span>
-                    <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
-                    <div class="section-line"></div>
-                </div>
-
-                <div class="contact-grid">
-                    <!-- Contact Cards / Information -->
-                    <div class="contact-info">
-                        <div class="contact-card glass-card">
-                            <div class="c-icon blue-glow"><i class="fa-solid fa-envelope"></i></div>
-                            <div class="c-details">
-                                <span class="c-label">Direct Email</span>
-                                <span class="c-value">mohammedabdelrouf85@gmail.com</span>
-                            </div>
-                            <button class="btn-copy-icon copy-btn" data-copy="mohammedabdelrouf85@gmail.com" title="Copy Email">
-                                <i class="fa-regular fa-copy"></i>
-                            </button>
-                        </div>
-
-                        <div class="contact-card glass-card">
-                            <div class="c-icon purple-glow"><i class="fa-solid fa-phone"></i></div>
-                            <div class="c-details">
-                                <span class="c-label">Phone & WhatsApp</span>
-                                <span class="c-value">+20 1098539085</span>
-                            </div>
-                            <button class="btn-copy-icon copy-btn" data-copy="+20 1098539085" title="Copy Phone">
-                                <i class="fa-regular fa-copy"></i>
-                            </button>
-                        </div>
-
-                        <div class="contact-card glass-card">
-                            <div class="c-icon blue-glow"><i class="fa-solid fa-location-dot"></i></div>
-                            <div class="c-details">
-                                <span class="c-label">Location</span>
-                                <span class="c-value">Egypt ≡ƒç¬≡ƒç¼ (Available for Remote & On-Site)</span>
-                            </div>
-                        </div>
-
-                        <div class="social-links-card glass-card">
-                            <h4>Connect via Channels</h4>
-                            <div class="social-buttons">
-                                <a href="mailto:mohammedabdelrouf85@gmail.com" class="social-btn" title="Send Email"><i class="fa-solid fa-envelope"></i></a>
-                                <a href="https://wa.me/201098539085" target="_blank" class="social-btn" title="WhatsApp Message"><i class="fa-brands fa-whatsapp"></i></a>
-                                <a href="https://linkedin.com" target="_blank" class="social-btn" title="LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i></a>
-                                <a href="https://github.com" target="_blank" class="social-btn" title="GitHub Repository"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Interactive Contact Form -->
-                    <div class="contact-form-wrapper glass-card">
-                        <h3>Send a Direct Message</h3>
-                        <p class="form-subtext">Have a project, job opportunity, or tech question? Drop a message below!</p>
-                        
-                        <form id="contactForm" class="contact-form" action="https://formsubmit.co/mohammedabdelrouf85@gmail.com" method="POST">
-                            <!-- FormSubmit Config -->
-                            <input type="hidden" name="_captcha" value="false">
-                            <input type="hidden" name="_template" value="table">
-                            <input type="hidden" name="_subject" value="New Portfolio Contact Message">
-                            <input type="hidden" name="_autorespond" value="Thank you for reaching out! Mohammed Abdelraouf has received your message and will respond as soon as possible.">
-
-                            <div class="form-group">
-                                <label for="senderName"><i class="fa-solid fa-user"></i> Your Name</label>
-                                <input type="text" id="senderName" name="name" required placeholder="e.g. John Doe">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="senderEmail"><i class="fa-solid fa-envelope"></i> Your Email</label>
-                                <input type="email" id="senderEmail" name="email" required placeholder="e.g. john@example.com">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="messageSubject"><i class="fa-solid fa-tag"></i> Subject</label>
-                                <input type="text" id="messageSubject" name="subject" required placeholder="Job Opportunity / Project Collaboration">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="messageBody"><i class="fa-solid fa-message"></i> Message</label>
-                                <textarea id="messageBody" name="message" rows="4" required placeholder="Write your message here..."></textarea>
-                            </div>
-
-                            <div class="form-actions-grid">
-                                <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
-                                    <i class="fa-solid fa-paper-plane"></i>
-                                    <span>Send Message</span>
-                                </button>
-                                
-                                <button type="button" id="whatsappBtn" class="btn btn-secondary btn-block">
-                                    <i class="fa-brands fa-whatsapp text-accent-green"></i>
-                                    <span>Send via WhatsApp</span>
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container footer-container">
-            <div class="footer-left">
-                <a href="#hero" class="footer-logo">
-                    <span class="logo-bracket">&lt;&nbsp;</span>Mohammed.Dev<span class="logo-bracket">&nbsp;/&gt;</span>
-                </a>
-                <p>&copy; 2026 Mohammed Abdelraouf. All rights reserved.</p>
-            </div>
-            
-            <div class="footer-right">
-                <a href="#hero" class="btn-back-top" title="Back to top">
-                    <i class="fa-solid fa-arrow-up"></i>
-                    <span>Back to Top</span>
-                </a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Toast Notification Container -->
-    <div id="toastContainer" class="toast-container"></div>
-
-    <!-- Custom JavaScript -->
-    <script src="script.js"></script>
+</script>
+<script src="proto.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="film.js"></script>
 </body>
 </html>
