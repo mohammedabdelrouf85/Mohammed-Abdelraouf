@@ -5,19 +5,19 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, wait = ms =>
 const all = [];
 
 // How each one plays. on() is false once the frame is gone or in the visitor's hands.
-const scroll = first => async (w, on) => {
+const scroll = (first, top = 1800) => async (w, on) => {
   await wait(first); let y = w.scrollY, dir = 1, last = performance.now(), rest = 0;
   while (on()) {
     const now = await new Promise(requestAnimationFrame), dt = Math.min(50, now - last); last = now;
     if (rest > 0) { rest -= dt; continue; }
     const max = w.document.documentElement.scrollHeight - w.innerHeight; if (max < 8) { rest = 400; continue; }
-    y += dir * dt * (dir > 0 ? .17 : 1.3); if (y >= max) { y = max; dir = -1; rest = 1600; } else if (y <= 0) { y = 0; dir = 1; rest = 1800; }
+    y += dir * dt * (dir > 0 ? .17 : 1.3); if (y >= max) { y = max; dir = -1; rest = 1600; } else if (y <= 0) { y = 0; dir = 1; rest = top; }
     w.scrollTo({ top: y, behavior: 'instant' });
   }
 };
 const PLAY = {
   mti: async (w, on) => { while (on()) { await wait(3400); if (on()) w.document.querySelector('.steps2 .btn:last-child')?.click(); } },
-  health: scroll(5000), heroes: scroll(5000),
+  health: scroll(8000, 8000), heroes: scroll(5000),
   math: async (w, on) => {                                    // plays the game and gets the answers right
     const B = () => [...w.document.querySelectorAll('button')];
     while (on()) {
@@ -40,7 +40,7 @@ window.device = el => {
   const { n, i, u } = el.dataset; el.classList.remove('held'); d.held = d.on = false;
   el.innerHTML = '<div class="bar"><i></i><i></i><i></i><span></span><button type="button"></button></div><div class="view"><img alt="" decoding="async"><button class="cover" type="button"></button></div>';
   d.bar = el.querySelector('.bar button'); d.view = el.querySelector('.view');
-  el.querySelector('.bar span').textContent = u.replace(/^https:\/\//, '').replace(/\/$/, '') + (el.dataset.p.startsWith('proto/') ? ' (demo)' : '');
+  el.querySelector('.bar span').textContent = el.dataset.p.startsWith('proto/') ? `${n} prototype` : u.replace(/^https:\/\//, '').replace(/\/$/, '');
   d.view.querySelector('img').src = `img/${i}.jpg`; d.view.querySelector('img').alt = `${n}, first screen`;
   const cover = d.view.querySelector('.cover'); cover.setAttribute('aria-label', `Try ${n} here`); cover.tabIndex = -1;
   d.bar.textContent = 'Try it'; d.bar.setAttribute('aria-label', `Try ${n} here`);

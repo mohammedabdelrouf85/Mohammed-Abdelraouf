@@ -227,7 +227,7 @@ const P='https://mohammedabdelrouf85.github.io/',G='https://github.com/mohammeda
 const bigs=[
  {n:'MTI-Study',i:'mti',p:'proto/mti/',u:P+'mti-study/',g:'mti-study',bg:'#1c1e58',ac:'#ffe291',t:['React','Vite','Supabase','Postgres'],
   en:'A free study site for third-year students at MTI University: lessons, flashcards, exams, duels between classmates and a plan for the night before. In Arabic and English.'},
- {n:'Health Vibe AI',i:'health',p:'proto/health/',u:'https://healthvibes.app/',g:'Health-Vibe',bg:'#062e2d',ac:'#7ff0dc',t:['Node.js','Firebase','Flutter','Python'],
+ {n:'Health Vibe AI',i:'health',p:'proto/health/',o:'Open the prototype',u:'proto/health/',g:'Health-Vibe',bg:'#062e2d',ac:'#7ff0dc',t:['Node.js','Firebase','Flutter','Python'],
   en:'Respiratory assessment where a doctor reviews every case before the patient gets a report. A team project with accounts for patients, doctors and clinics. The model is trained on synthetic data and has not been clinically validated.'},
  {n:'Heroes Gym',i:'heroes',p:P+'Heros/',u:P+'Heros/',g:'Heros',bg:'#1d1330',ac:'#c7adff',t:['JavaScript','GSAP','ScrollTrigger','Lenis'],
   en:'An Arabic site for a gym in Giza: training zones, memberships, VIP services and supplements, with a layered opening scene and smooth scrolling throughout.'},
@@ -241,7 +241,7 @@ const cards=[
  ['Mac Masr','mac','MacMasr','Practice build: a fast-food ordering page in Arabic.'],
  ['Gaming Zone','gaming','Gaming-Zone','The first site I made, in September 2025.']];
 const $=i=>document.getElementById(i);
-$('bigs').innerHTML=bigs.map(b=>`<article class="big" style="--bg:${b.bg};--ac:${b.ac}"><div class="in"><div><h3 dir="ltr" style="text-align:start"><bdi>${b.n}</bdi></h3><p >${b.en}</p><ul>${b.t.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn lite" href="${b.u}" >Open the site</a><a class="btn line" href="${G+b.g}" >See the code</a></div></div><div class="persp"><div class="shot" data-n="${b.n}" data-i="${b.i}" data-p="${b.p}" data-u="${b.u}"></div></div></div></article>`).join('');
+$('bigs').innerHTML=bigs.map(b=>`<article class="big" style="--bg:${b.bg};--ac:${b.ac}"><div class="in"><div><h3 dir="ltr" style="text-align:start"><bdi>${b.n}</bdi></h3><p >${b.en}</p><ul>${b.t.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn lite" href="${b.u}" >${b.o||'Open the site'}</a><a class="btn line" href="${G+b.g}" >See the code</a></div></div><div class="persp"><div class="shot" data-n="${b.n}" data-i="${b.i}" data-p="${b.p}" data-u="${b.u}"></div></div></div></article>`).join('');
 $('names').innerHTML=cards.map((c,i)=>`<button type="button" aria-pressed="${!i}">${c[0]}<span>${c[3]}</span></button>`).join('');
 const show=i=>{const c=cards[i],p=$('player');[...$('names').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));Object.assign(p.dataset,{n:c[0],i:c[1],p:P+c[2]+'/',u:P+c[2]+'/'});$('openit').href=P+c[2]+'/';$('codeit').href=G+c[2];window.device?.(p)};
 [...$('names').children].forEach((b,i)=>b.onclick=()=>show(i));show(0);
