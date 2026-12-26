@@ -218,7 +218,8 @@ if (!calm) {
   $$('.side').forEach((s, i) => gsap.from(s.children, { x: () => (i ? 90 : -90), stagger: .1, ease: 'power2.out', scrollTrigger: { trigger: s, start: 'top 90%', end: 'top 30%', scrub: 1, invalidateOnRefresh: true } }));
   $$('.job').forEach(j => gsap.from(j.children, { y: 46, autoAlpha: 0, stagger: .09, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: j, start: 'top 88%' } }));
   gsap.from('#path>i', { scaleY: 0, ease: 'none', scrollTrigger: { trigger: '#path', start: 'top 75%', end: 'bottom 65%', scrub: .6 } });
-  gsap.from('.top img', { rotation: -14, scale: .7, ease: 'back.out(2)', duration: 1, scrollTrigger: { trigger: '.top', start: 'top 80%' } });
+  gsap.from('#about img', { rotation: -9, scale: .8, ease: 'power2.out', scrollTrigger: { trigger: '#about', start: 'top 85%', end: 'top 15%', scrub: 1 } });
+  gsap.from('#about>div>:not(.btn)', { y: 60, autoAlpha: 0, stagger: .1, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '#about>div', start: 'top 78%' } });
 }
 let closing = -1;
 if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calm) {

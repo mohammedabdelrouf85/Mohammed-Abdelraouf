@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mohammed Abdelraouf</title>
 <meta name="claude:search" content="A dark personal portfolio of a business student and web developer. Scrolling plays a 600-frame 3D film in which glossy blocks spell a name, then rebuild into a bar chart, a chat bubble, a house, a code tag, a database and a browser window. Below it are projects running live in device frames, work history, skills and contact details. Deep dark grounds with bright red, yellow and lilac, GSAP and Three.js motion.">
-<meta name="description" content="Mohammed Abdelraouf, business information systems student and web developer in Egypt. Projects, work and contact.">
+<meta name="description" content="Mohammed Abdelraouf, Business Administration student and software developer in Egypt. Projects, work and contact.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314070b'/%3E%3Cpath d='M7 18h5v7H7zM14 12h5v13h-5zM21 6h5v19h-5z' fill='%23ffc83d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,6 +93,12 @@ h1{font-size:clamp(46px,8vw,124px);line-height:.93}
 .picker .row{margin-top:20px}
 @media(max-width:860px){.picker{grid-template-columns:minmax(0,1fr)}.picker .shot{order:-1}}
 
+/* about */
+#about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:34px 6vw;align-items:center;padding:clamp(80px,9vw,130px) var(--g);background:#261a06}
+#about img{width:100%;border-radius:34px}
+#about p{max-width:60ch;margin-top:20px;font-size:clamp(17px,1.35vw,20px)}#about .open{color:var(--butter);font-weight:700}#about .btn{margin-top:26px}
+@media(max-width:760px){#about{grid-template-columns:minmax(0,1fr)}#about img{width:min(230px,62vw)}}
+
 /* what I do */
 #skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden;background:#2a0d0b}
 .side{padding:clamp(92px,9vw,130px) var(--g)}.side:first-child{background:#241806}.side:last-child{background:#2f0f0c}.side:first-child h2{color:var(--butter)}.side:last-child h2{color:var(--red)}
@@ -102,8 +108,7 @@ h1{font-size:clamp(46px,8vw,124px);line-height:.93}
 
 /* jobs */
 #jobs{background:var(--ink);color:#fff;padding:clamp(96px,10vw,140px) var(--g)}
-.top{display:flex;align-items:center;gap:clamp(18px,3vw,40px);margin-bottom:clamp(34px,5vw,64px)}
-.top img{width:clamp(92px,13vw,180px);border-radius:28px;flex:none}
+.top{margin-bottom:clamp(34px,5vw,64px)}
 .path{position:relative;list-style:none;margin:0;padding:0}
 #path>i{position:absolute;left:21px;top:20px;bottom:60px;width:6px;border-radius:6px;background:#ffffff30;transform-origin:50% 0}
 .job{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 5vw;padding:0 0 clamp(38px,4.4vw,60px) 78px}
@@ -117,9 +122,9 @@ h1{font-size:clamp(46px,8vw,124px);line-height:.93}
 /* contact: the blocks come back */
 #contact{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:56vh var(--g) 30px}
 #contact .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px 5vw;align-items:end}
-#contact .ways{margin-top:18px;display:grid;gap:2px;font-size:18px;font-weight:500}#contact .ways a{overflow-wrap:anywhere;padding:7px 0}
+#contact .free{margin-bottom:14px;font-weight:700}#contact .ways{margin-top:18px;display:grid;gap:2px;font-size:18px;font-weight:500}#contact .ways a{overflow-wrap:anywhere;padding:7px 0}
 footer{margin-top:34px;padding-top:16px;border-top:2px solid #ffffff38;font-size:15px}
-@media(max-width:760px){#contact .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#contact .cols{grid-template-columns:minmax(0,1fr)}#contact .free{display:none}}
 
 /* no script, or less motion asked for: the film is laid out as a page */
 .calm #film,html:not(.js) #film{height:auto}
@@ -139,6 +144,7 @@ footer{margin-top:34px;padding-top:16px;border-top:2px solid #ffffff38;font-size
   <a class="me" href="#top">Raouf</a>
   <nav>
     <a href="#work">Projects</a>
+    <a href="#about">About</a>
     <a href="#skills">What I do</a>
     <a href="#jobs">Work</a>
     <a class="keep" href="#contact">Contact</a>
@@ -151,7 +157,7 @@ footer{margin-top:34px;padding-top:16px;border-top:2px solid #ffffff38;font-size
     <div class="scene" id="s0"><div>
       <h1>Mohammed Abdelraouf</h1>
       <div>
-        <p>Business information systems student at MTI University and web developer in Egypt. I learn how a business runs, then I build the software that runs it.</p>
+        <p>Business Administration student at MTI University and a software developer in Egypt. I learn how a business runs, then I build the software that runs it.</p>
         <div class="row"><a class="btn" href="#work">See projects</a><a class="btn lite" href="#contact">Contact me</a></div>
       </div></div></div>
     <div class="scene"><div>
@@ -196,6 +202,15 @@ footer{margin-top:34px;padding-top:16px;border-top:2px solid #ffffff38;font-size
   <div class="picker"><div><div class="names" id="names"></div><div class="row"><a class="btn lite" id="openit" href="#">Open the site</a><a class="btn line" id="codeit" href="#">See the code</a></div></div><div class="shot" id="player"></div></div>
 </section>
 
+<section id="about" class="solid">
+  <img src="img/me.jpg" width="480" height="480" alt="Mohammed Abdelraouf">
+  <div><h2>I build products that actually ship</h2>
+    <p>I work across PHP, React, Node.js and Flutter, from web platforms to full mobile apps. I have built an interactive Cadbury Dairy Milk web experience on GitHub Pages, and a Flutter app that generates ANOVA reports for agricultural experiments, with real computational logic behind it, not just a UI.</p>
+    <p>What sets me apart is a business background next to the technical one. I don't just write code. I understand what a client needs commercially, so the solution fits the real use case and not only the technical spec.</p>
+    <p class="open">Open to freelance projects and part-time work in web and mobile development.</p>
+    <a class="btn" href="#contact">Let's talk</a></div>
+</section>
+
 <section id="skills" class="solid">
   <div class="side"><h2>On the business side</h2><ul>
     <li><b>Systems analysis</b><span>Requirements, DFDs, ERDs and process maps.</span></li>
@@ -210,7 +225,7 @@ footer{margin-top:34px;padding-top:16px;border-top:2px solid #ffffff38;font-size
 </section>
 
 <section id="jobs" class="solid">
-  <div class="top"><img src="img/me.jpg" width="480" height="480" alt="Mohammed Abdelraouf"><h2>Where I have worked</h2></div>
+  <h2 class="top">Where I have worked</h2>
   <ol class="path" id="path"><i aria-hidden="true"></i>
     <li class="job" style="--c:var(--lilac)"><b aria-hidden="true">1</b><h3>Mall Elbostan<span>9 months</span></h3><p>Laptop seller, then computer hardware and accessories. Three shops, three months in each.</p></li>
     <li class="job" style="--c:var(--pink)"><b aria-hidden="true">2</b><h3>Kazyon Market<span>A month and a half</span></h3><p>Cashier: point of sale, balancing the drawer and stock counts.</p></li>
@@ -224,7 +239,7 @@ footer{margin-top:34px;padding-top:16px;border-top:2px solid #ffffff38;font-size
 
 <section id="contact">
   <div class="cols"><h2>Have a business that needs software? Write to me.</h2>
-  <div><div class="row"><a class="btn" href="https://wa.me/201098539085">WhatsApp</a><button class="btn lite" id="copy" type="button">Copy email</button></div>
+  <div><p class="free">Open to freelance projects and part-time work.</p><div class="row"><a class="btn" href="https://wa.me/201098539085">WhatsApp</a><button class="btn lite" id="copy" type="button">Copy email</button></div>
   <div class="ways"><a href="mailto:mohammedabdelrouf85@gmail.com">mohammedabdelrouf85@gmail.com</a><a href="tel:+201098539085"><bdi dir="ltr">+20 109 853 9085</bdi></a><a href="https://github.com/mohammedabdelrouf85">github.com/mohammedabdelrouf85</a></div></div></div>
   <footer>Mohammed Abdelraouf, Egypt, 2026</footer>
 </section>
