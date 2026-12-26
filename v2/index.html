@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mohammed Abdelraouf</title>
-<meta name="claude:search" content="A dark personal portfolio of a business student and web developer. Scrolling plays a 500-frame 3D film in which glossy blocks spell a name, then rebuild into a bar chart, a chat bubble, a code tag, a database and a browser window. Below it are projects running live in device frames, work history, skills and contact details. Deep dark grounds with bright red, yellow and lilac, GSAP and Three.js motion.">
+<meta name="claude:search" content="A dark personal portfolio of a business student and web developer. Scrolling plays a 600-frame 3D film in which glossy blocks spell a name, then rebuild into a bar chart, a chat bubble, a house, a code tag, a database and a browser window. Below it are projects running live in device frames, work history, skills and contact details. Deep dark grounds with bright red, yellow and lilac, GSAP and Three.js motion.">
 <meta name="description" content="Mohammed Abdelraouf, business information systems student and web developer in Egypt. Projects, work and contact.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314070b'/%3E%3Cpath d='M7 18h5v7H7zM14 12h5v13h-5zM21 6h5v19h-5z' fill='%23ffc83d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:dark;--red:#ff5a3d;--ink:#14070b;--butter:#ffc83d;--lilac:#c9b8ff;--pink:#ffb5c2;--txt:#fff4f1;--soft:#d9c3c7;--ground:#14070b;--glow:#4a1420;--fg:#fff4f1;--g:max(5vw,18px)}
+:root{color-scheme:dark;--red:#ff5a3d;--ink:#14070b;--butter:#ffc83d;--leaf:#5fd39a;--lilac:#c9b8ff;--pink:#ffb5c2;--txt:#fff4f1;--soft:#d9c3c7;--ground:#14070b;--glow:#4a1420;--fg:#fff4f1;--g:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--ink)}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
@@ -36,8 +36,8 @@ header nav :is(a,button){display:flex;align-items:center;min-height:48px;padding
 header nav button{font-weight:700}
 @media(max-width:700px){header nav a:not(.keep){display:none}}
 
-/* the film: 500 frames, one long scroll */
-#film{position:relative;height:760vh;z-index:1}
+/* the film: 600 frames, one long scroll */
+#film{position:relative;height:910vh;z-index:1}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--fg)}
 .scene{position:absolute;inset:0;padding:84px var(--g) 56px;display:flex;pointer-events:none}
 .scene :is(a,button){pointer-events:auto}
@@ -48,7 +48,7 @@ header nav button{font-weight:700}
 #s0>div{margin:0;width:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px 5vw;align-items:end}
 h1{font-size:clamp(46px,8vw,124px);line-height:.93}
 #s0 p{margin:0 0 20px}
-/* the strip still runs the film (keys: P plays, 1 to 6 jump) but visitors do not see it */
+/* the strip still runs the film (keys: P plays, 1 to 7 jump) but visitors do not see it */
 .strip{visibility:hidden;position:absolute;inset:auto var(--g) 22px;display:flex;align-items:center;gap:14px;direction:ltr}
 .strip .play{flex:none;width:52px;height:52px;border-radius:14px;background:var(--fg);color:var(--ground);display:grid;place-items:center;padding:0}
 .strip svg{width:22px;height:22px;fill:currentColor}.strip .play .b,.strip .play.on .a{display:none}.strip .play.on .b{display:block}
@@ -104,13 +104,15 @@ h1{font-size:clamp(46px,8vw,124px);line-height:.93}
 #jobs{background:var(--ink);color:#fff;padding:clamp(96px,10vw,140px) var(--g)}
 .top{display:flex;align-items:center;gap:clamp(18px,3vw,40px);margin-bottom:clamp(34px,5vw,64px)}
 .top img{width:clamp(92px,13vw,180px);border-radius:28px;flex:none}
-.job{padding:26px 0;border-top:2px solid #ffffff40}
-.job dt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;font-size:clamp(21px,2.4vw,31px);font-weight:700;line-height:1.3}
-.job dt span:last-child{font-size:17px;font-weight:500;align-self:center}
-.job p{max-width:60ch;margin-top:8px;color:#f3dfe3}
-.rail{height:26px;margin-top:18px;border-radius:8px;background:#ffffff1f;overflow:hidden}
-.rail i{display:block;height:100%;border-radius:8px;margin-inline-start:var(--a);width:var(--w);background:var(--c);transform-origin:0 50%}
-.years{display:flex;justify-content:space-between;font-size:15px;padding-top:8px}
+.path{position:relative;list-style:none;margin:0;padding:0}
+#path>i{position:absolute;left:21px;top:20px;bottom:60px;width:6px;border-radius:6px;background:#ffffff30;transform-origin:50% 0}
+.job{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 5vw;padding:0 0 clamp(38px,4.4vw,60px) 78px}
+.job:last-child{padding-bottom:0}
+.job>b{position:absolute;left:0;top:-4px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:var(--ink);font-size:21px;font-weight:900}
+.job h3{font-size:clamp(24px,2.9vw,40px);line-height:1.1}
+.job h3 span{display:block;margin-top:8px;font-size:17px;font-weight:500;letter-spacing:0;line-height:1.4;color:var(--c)}
+.job p{max-width:52ch;color:#f3dfe3}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr);padding-left:66px}}
 
 /* contact: the blocks come back */
 #contact{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:56vh var(--g) 30px}
@@ -158,7 +160,11 @@ footer{margin-top:34px;padding-top:16px;border-top:2px solid #ffffff38;font-size
     </div></div>
     <div class="scene"><div>
       <h2>I talk to customers every shift</h2>
-      <p>I have worked live chat at Teleperformance on the Talabat account since February 2026: refunds, late orders, account problems. I know what annoys a customer, and I design around it.</p>
+      <p>I work live chat at Teleperformance on the Talabat account: refunds, late orders, account problems. I know what annoys a customer, and I design around it.</p>
+    </div></div>
+    <div class="scene"><div>
+      <h2>I have worked in real estate</h2>
+      <p>At Bold Routes, a property brokerage in Cairo. A home is the biggest thing most people ever buy, so they need clear answers before anything else.</p>
     </div></div>
     <div class="scene"><div>
       <h2>Then I write the code</h2>
@@ -175,7 +181,7 @@ footer{margin-top:34px;padding-top:16px;border-top:2px solid #ffffff38;font-size
     <div class="strip">
       <button class="play" id="play" type="button" aria-label="Play the film"><svg class="a" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
       <div class="clips" id="clips"></div>
-      <div class="count"><span id="fr">0</span> / 500</div>
+      <div class="count"><span id="fr">0</span> / 600</div>
     </div>
   </div>
 </section>
@@ -205,12 +211,14 @@ footer{margin-top:34px;padding-top:16px;border-top:2px solid #ffffff38;font-size
 
 <section id="jobs" class="solid">
   <div class="top"><img src="img/me.jpg" width="480" height="480" alt="Mohammed Abdelraouf"><h2>Where I have worked</h2></div>
-  <dl>
-    <div class="job"><dt><span>Teleperformance, Talabat account</span><span>February 2026 to now</span></dt><dd><p>Live chat support: refunds, delivery and account escalations.</p><div class="rail"><i style="--a:54.17%;--w:45.83%;--c:var(--red)"></i></div></dd></div>
-    <div class="job"><dt><span>Mall Elbostan</span><span>June to December 2025</span></dt><dd><p>Laptop and hardware sales: choosing specs, testing machines and working to a budget.</p><div class="rail"><i style="--a:20.83%;--w:29.17%;--c:var(--butter)"></i></div></dd></div>
-    <div class="job"><dt><span>Kazyon Market</span><span>January to March 2025</span></dt><dd><p>Cashier: point of sale, balancing the drawer and stock counts.</p><div class="rail"><i style="--a:0%;--w:12.5%;--c:var(--lilac)"></i></div></dd></div>
-  </dl>
-  <div class="years"><span>January 2025</span><span>December 2026</span></div>
+  <ol class="path" id="path"><i aria-hidden="true"></i>
+    <li class="job" style="--c:var(--lilac)"><b aria-hidden="true">1</b><h3>Mall Elbostan<span>9 months</span></h3><p>Laptop seller, then computer hardware and accessories. Three shops, three months in each.</p></li>
+    <li class="job" style="--c:var(--pink)"><b aria-hidden="true">2</b><h3>Kazyon Market<span>A month and a half</span></h3><p>Cashier: point of sale, balancing the drawer and stock counts.</p></li>
+    <li class="job" style="--c:var(--butter)"><b aria-hidden="true">3</b><h3>Teleperformance<span>6 months</span></h3><p>Customer service in a contact centre.</p></li>
+    <li class="job" style="--c:var(--leaf)"><b aria-hidden="true">4</b><h3>Bold Routes<span>Real estate</span></h3><p>Property brokerage in Cairo, working with people who are looking for a home.</p></li>
+    <li class="job" style="--c:var(--lilac)"><b aria-hidden="true">5</b><h3>Mindbridge<span>Talabat account</span></h3><p>Customer service for the food delivery app.</p></li>
+    <li class="job" style="--c:var(--red)"><b aria-hidden="true">6</b><h3>Teleperformance<span>Talabat account, where I am now</span></h3><p>Live chat support: refunds, delivery and account escalations.</p></li>
+  </ol>
 </section>
 
 <section id="contact">
@@ -245,7 +253,7 @@ $('bigs').innerHTML=bigs.map(b=>`<article class="big" style="--bg:${b.bg};--ac:$
 $('names').innerHTML=cards.map((c,i)=>`<button type="button" aria-pressed="${!i}">${c[0]}<span>${c[3]}</span></button>`).join('');
 const show=i=>{const c=cards[i],p=$('player');[...$('names').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));Object.assign(p.dataset,{n:c[0],i:c[1],p:P+c[2]+'/',u:P+c[2]+'/'});$('openit').href=P+c[2]+'/';$('codeit').href=G+c[2];window.device?.(p)};
 [...$('names').children].forEach((b,i)=>b.onclick=()=>show(i));show(0);
-const clips=['Name','Business','Customers','Code','Data','Online'];
+const clips=['Name','Business','Customers','Property','Code','Data','Online'];
 $('clips').innerHTML=clips.map(c=>`<button type="button" aria-label="${c}">${c}</button>`).join('')+'<i></i>';
 $('copy').onclick=async()=>{const b=$('copy');let ok=true;try{await navigator.clipboard.writeText('mohammedabdelrouf85@gmail.com')}catch{ok=false}
  b.textContent=ok?'Copied':'Copy it below';setTimeout(()=>b.textContent='Copy email',1800)};

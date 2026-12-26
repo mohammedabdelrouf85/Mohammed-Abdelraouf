@@ -1,4 +1,4 @@
-// The film: one set of blocks, 500 frames. Every frame is a pure function of its number, so scrolling back plays it backwards.
+// The film: one set of blocks, 600 frames. Every frame is a pure function of its number, so scrolling back plays it backwards.
 (() => {
 const root = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 if (!window.gsap || !window.ScrollTrigger) return;           // no library: the page stays a plain, readable page
@@ -6,11 +6,11 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 gsap.registerPlugin(ScrollTrigger);
 root.classList.add('js'); if (calm) root.classList.add('calm');
 
-const C = { red: '#ff4a2b', ink: '#2b0b14', butter: '#ffc83d', lilac: '#c9b8ff', pink: '#ffb5c2', white: '#ffffff', wine: '#8f1830' };
-const END = 500, LAST = 620;                                  // 500..620 is the closing shot in the contact part
-const KEYS = [0, 100, 200, 300, 400, 500, 620];               // the frame on which each shape is complete
-const GROUND = ['#14070b', '#170f05', '#1a0810', '#0b0a12', '#100c20', '#14070b', '#14070b'];   // dark all the way, one tint per scene
-const GLOW = ['#5a1622', '#54390b', '#5c1c35', '#33204d', '#3a2c78', '#4a1a26', '#5a1622'];       // the light behind the blocks
+const C = { red: '#ff4a2b', ink: '#2b0b14', butter: '#ffc83d', lilac: '#c9b8ff', pink: '#ffb5c2', white: '#ffffff', wine: '#8f1830', leaf: '#4fc38a', dusk: '#3b2a5c' };
+const END = 600, LAST = 720;                                  // 600..720 is the closing shot in the contact part
+const KEYS = [0, 100, 200, 300, 400, 500, 600, 720];               // the frame on which each shape is complete
+const GROUND = ['#14070b', '#170f05', '#1a0810', '#06120f', '#0b0a12', '#100c20', '#14070b', '#14070b'];   // dark all the way, one tint per scene
+const GLOW = ['#5a1622', '#54390b', '#5c1c35', '#14493c', '#33204d', '#3a2c78', '#4a1a26', '#5a1622'];       // the light behind the blocks
 const film = { f: 0, intro: calm ? 1 : 0 };
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
@@ -71,11 +71,32 @@ function browser() {
   box(3, 11, 16, 20, C.butter, .5); box(13, 21, 16, 20, C.lilac, .5); box(23, 31, 16, 20, C.pink, .5); return o;
 }
 
+// The house for the property job. A sixth value marks the blocks that keep moving: 1 smoke, 2 a window that lights up; the seventh is its turn.
+const HOUSE = 3;
+function house() {
+  const o = [], put = (x, y, z, c, kind = 0, turn = 0) => o.push([x, y, z, c, 1, kind, turn]), D = 5;
+  const win = (a, y) => y >= -5 && y <= -2 && a >= 0 && a <= 2;
+  for (let y = -9; y <= 1; y++) for (let x = -8; x <= 8; x++) {                       // front wall, with a door and two windows
+    const door = Math.abs(x) <= 1 && y <= -4, l = win(x + 7, y), r = win(x - 5, y);
+    put(x, y, D + (door ? .35 : 0), door ? (x === 1 && y === -7 ? C.butter : C.wine) : l || r ? C.butter : C.white, l || r ? 2 : 0, l ? .1 : .55);
+  }
+  for (const s of [-8, 8]) for (let z = -D; z < D; z++) for (let y = -9; y <= 1; y++) { const l = win(z + 4, y), r = win(z - 1, y); put(s, y, z, l || r ? C.butter : C.white, l || r ? 2 : 0, l ? .3 : .8); }
+  for (let y = 2; y <= 9; y++) for (let x = -8; x <= 8; x++) if (Math.abs(x) <= 9 - y) { const w = Math.abs(x) <= 1 && y >= 3 && y <= 5; put(x, y, D, w ? C.butter : C.white, w ? 2 : 0, .7); }
+  for (let x = -11; x <= 11; x++) for (let z = -D - 1; z <= D + 2; z++) for (let d = 0; d < 2; d++) put(x, 10.6 - Math.abs(x) + d, z, C.red);
+  for (let y = 6; y <= 12; y++) for (let x = 5; x <= 7; x++) for (let z = -3; z <= -1; z++) if (y > 11 - x && !(x === 6 && z === -2)) put(x, y, z, y === 12 ? C.white : C.pink);
+  for (let i = 0; i < 16; i++) put(6 + (i % 2) * .6 - .3, 13, -2 + (i % 3) * .4 - .4, C.white, 1, i / 16);
+  for (let x = -13; x <= 16; x++) for (let z = -7; z <= 11; z++) put(x, -10, z, Math.abs(x) <= 1 && z > D ? C.butter : C.leaf);
+  for (let y = -9; y <= -6; y++) put(13, y, 3, C.wine);
+  for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) for (let z = -3; z <= 3; z++) { const r = Math.hypot(x, y, z); if (r <= 3.2 && r > 2) put(13 + x, -3 + y, 3 + z, C.leaf); }
+  for (const x of [-7, -6, -5, -4, 4, 5, 6, 7]) put(x, -9, 7, C.pink);
+  return o;
+}
+
 /* ---------- the 3D set ---------- */
 let gl = null;
 try { gl = window.THREE && new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch { gl = null; }
 const T = window.THREE;
-let N = 0, forms = [], cols = [], mesh, scene, cam, group, need = [], dirty = true, small = false, W = 1, H = 1;
+let N = 0, forms = [], cols = [], alive, mesh, scene, cam, group, need = [], dirty = true, small = false, W = 1, H = 1;
 const ptr = { x: 0, y: 0, tx: 0, ty: 0, on: 0, ton: 0 };
 const rnd = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
 
@@ -91,7 +112,7 @@ function studio() {                                           // softboxes that 
   const pm = new T.PMREMGenerator(gl), t = pm.fromScene(s, .03).texture; pm.dispose(); return t;
 }
 function shapes() {
-  const list = [word('RAOUF', C.butter), chart(), chat(), code(), data(), browser(), word('HELLO', C.butter)];
+  const list = [word('RAOUF', C.butter), chart(), chat(), house(), code(), data(), browser(), word('HELLO', C.butter)];
   const was = N; N = Math.max(...list.map(l => l.length));
   const rgb = {}; for (const k in C) rgb[C[k]] = new T.Color(C[k]);
   forms = []; cols = []; need = [];
@@ -99,15 +120,16 @@ function shapes() {
     // left to right in every shape, so neighbours travel together; spare blocks wait inside a used one, at size 0
     const s = l.slice().sort((a, b) => a[0] * 3 + a[1] - (b[0] * 3 + b[1])), P = new Float32Array(N * 4), Q = new Float32Array(N * 3); let w = 0, h = 0;
     for (let i = 0; i < N; i++) { const j = Math.floor(i * s.length / N), b = s[j], first = i === 0 || Math.floor((i - 1) * s.length / N) !== j, c = rgb[b[3]]; P.set([b[0], b[1], b[2], first ? 1 : 0], i * 4); Q.set([c.r, c.g, c.b], i * 3); w = Math.max(w, Math.abs(b[0]) + .5); h = Math.max(h, Math.abs(b[1]) + .5); }
+    if (k === HOUSE) { alive = new Float32Array(N * 2); for (let i = 0; i < N; i++) { const b = s[Math.floor(i * s.length / N)]; alive.set([b[5], b[6]], i * 2); } }
     forms.push(P); cols.push(Q); need.push([w, h]);
   });
   if (!mesh || was !== N) { if (mesh) { group.remove(mesh); mesh.dispose(); }
     mesh = new T.InstancedMesh(shapes.geo ||= block(), shapes.mat ||= new T.MeshStandardMaterial({ roughness: .27, metalness: 0, envMapIntensity: .62 }), N);
     mesh.instanceColor = new T.InstancedBufferAttribute(new Float32Array(N * 3), 3); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; group.add(mesh); }
-  dirty = true;
+  shapes.dusk = rgb[C.dusk]; dirty = true;
 }
 //        where the shape stands: turn y, turn x, share of width, share of height, shift x, shift y (wide screens), then the same for phones
-const POSE = [[-.32, .12, .8, .42, 0, .17, .86, .4, 0, .2], [.55, .28, .44, .62, .24, .02, .84, .4, 0, .2], [-.38, .06, .4, .6, .24, .02, .74, .4, 0, .2], [.42, .1, .43, .6, .24, .02, .84, .36, 0, .2], [.3, .42, .38, .62, .24, .02, .7, .4, 0, .2], [-.4, .1, .43, .6, .24, .02, .86, .38, 0, .2], [.28, .08, .62, .4, 0, .23, .82, .34, 0, .22]];
+const POSE = [[-.32, .12, .8, .42, 0, .17, .86, .4, 0, .2], [.55, .28, .44, .62, .24, .02, .84, .4, 0, .2], [-.38, .06, .4, .6, .24, .02, .74, .4, 0, .2], [.62, .2, .42, .66, .24, .01, .8, .4, 0, .19], [.42, .1, .43, .6, .24, .02, .84, .36, 0, .2], [.3, .42, .38, .62, .24, .02, .7, .4, 0, .2], [-.4, .1, .43, .6, .24, .02, .86, .38, 0, .2], [.28, .08, .62, .4, 0, .23, .82, .34, 0, .22]];
 const M = [], tmp = {};
 function init() {
   gl.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
@@ -127,8 +149,8 @@ function pose(k) {                                            // camera distance
 function draw(time) {
   const f = film.f, [k, raw] = at(f), A = forms[k], B = forms[k + 1], ca = cols[k], cb = cols[k + 1], o = tmp.o, m = mesh.instanceMatrix.array, c = mesh.instanceColor.array;
   const pa = pose(k), pb = pose(k + 1), e = ease(raw), v = i => i === 2 ? pa[2] * (pb[2] / pa[2]) ** e * (1 + .16 * Math.sin(e * Math.PI)) : mix(pa[i], pb[i], e);
-  const intro = film.intro, live = calm ? 0 : 1, d = v(2);
-  group.rotation.y = v(0) + (f - KEYS[k]) * .0012 + ptr.x * .16 * live; group.rotation.x = v(1) - ptr.y * .1 * live;
+  const intro = film.intro, live = calm ? 0 : 1, d = v(2), home = k === HOUSE ? 1 - e : k + 1 === HOUSE ? e : 0;
+  group.rotation.y = v(0) + (f - KEYS[k]) * .0012 + ptr.x * .16 * live + (Math.sin(time * .45) * .3 - (f - KEYS[HOUSE]) * .008) * home * live; group.rotation.x = v(1) - ptr.y * .1 * live;
   init.wall.position.z = -8;
   cam.position.set(0, 0, d); cam.setViewOffset(W, H, -v(3) * W, v(4) * H, W, H);
   // the pointer, on the plane of the blocks
@@ -139,10 +161,15 @@ function draw(time) {
     const swirl = (r2 - .5) * 2; x += arc * swirl * 5; y += arc * (3 + r1 * 7) * (r3 > .5 ? 1 : -.7); z += arc * (3 + r2 * 9);
     let turn = u * Math.PI * (r1 > .5 ? 1 : -1);
     if (intro < 1) { const q = clamp((intro - (i / N) * .5) / .5), b = 1 - (1 - q) ** 3; y += (1 - b) * (26 + r1 * 16); z += (1 - b) * 10 * swirl; turn += (1 - b) * 3 * swirl; s *= Math.min(1, q * 6); }
-    if (live) { z += Math.sin(time * 1.3 + x * .32 + y * .2) * .16;
+    let dim = 0;                                              // smoke climbs and fades; windows go dark and light again in turn
+    if (home && alive[i * 2]) { const own = alive[i * 2 + 1], h = k === HOUSE ? 1 - u : u;
+      if (alive[i * 2] === 1) { const q = (time * .16 + own) % 1; y += q * 9 * h; x += (Math.sin(q * 6 + own * 9) * .8 + q * 2.4) * h; s *= mix(1, Math.sin(q * Math.PI) * 1.25, h); }
+      else dim = clamp(Math.sin(time * .8 + own * 6.28) * 4 - 2.4) * h * live; }
+    if (live) { z += Math.sin(time * 1.3 + x * .32 + y * .2) * .16 * (1 - home);
       if (ptr.on > .01) { const dx = x - wx, dy = y - wy, l = Math.hypot(dx, dy); if (l < R) { const p = (1 - l / R) ** 2 * ptr.on; z += p * 4.2; x += dx / (l + .5) * p * 1.6; y += dy / (l + .5) * p * 1.6; turn += p * .9 * swirl; } } }
     o.position.set(x, y, z); o.rotation.set(turn, arc * swirl * 2, 0); o.scale.setScalar(Math.max(s, .0001)); o.updateMatrix(); o.matrix.toArray(m, i * 16);
     const j = i * 3; c[j] = mix(ca[j], cb[j], u); c[j + 1] = mix(ca[j + 1], cb[j + 1], u); c[j + 2] = mix(ca[j + 2], cb[j + 2], u);
+    if (dim) { const n = shapes.dusk; c[j] = mix(c[j], n.r, dim); c[j + 1] = mix(c[j + 1], n.g, dim); c[j + 2] = mix(c[j + 2], n.b, dim); }
   }
   mesh.instanceMatrix.needsUpdate = mesh.instanceColor.needsUpdate = true; gl.render(scene, cam);
 }
@@ -168,7 +195,7 @@ if (!calm) {
   scenes.forEach((s, i) => {
     const parts = i ? [...s.firstElementChild.children] : [$('h1'), ...$('#s0>div>div').children], k = KEYS[i];
     if (i) tl.fromTo(s, { autoAlpha: 0 }, { autoAlpha: 1, duration: 12 }, k - 22).fromTo(parts, { y: 90 }, { y: 0, duration: 24, stagger: 5, ease: 'power3.out' }, k - 24);
-    if (i < 5) tl.to(parts, { y: -80, duration: 20, stagger: 3, ease: 'power2.in' }, k + 32).to(s, { autoAlpha: 0, duration: 14 }, k + 40);
+    if (i < scenes.length - 1) tl.to(parts, { y: -80, duration: 20, stagger: 3, ease: 'power2.in' }, k + 32).to(s, { autoAlpha: 0, duration: 14 }, k + 40);
   });
   tl.set({}, {}, END);
   play.onclick = () => { if (run) return stop(); const from = film.f > END - 4 ? 0 : film.f, p = { y: yOf(from) }; if (!from) go(p.y, { immediate: true }); play.classList.add('on');
@@ -189,7 +216,8 @@ if (!calm) {
   });
   gsap.from('#player', { rotationY: -16, y: 80, ease: 'power2.out', scrollTrigger: { trigger: '#player', start: 'top 95%', end: 'top 35%', scrub: 1 } });
   $$('.side').forEach((s, i) => gsap.from(s.children, { x: () => (i ? 90 : -90), stagger: .1, ease: 'power2.out', scrollTrigger: { trigger: s, start: 'top 90%', end: 'top 30%', scrub: 1, invalidateOnRefresh: true } }));
-  $$('.rail i').forEach(r => gsap.from(r, { scaleX: 0, duration: 1.3, ease: 'power4.out', scrollTrigger: { trigger: r, start: 'top 88%' } }));
+  $$('.job').forEach(j => gsap.from(j.children, { y: 46, autoAlpha: 0, stagger: .09, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: j, start: 'top 88%' } }));
+  gsap.from('#path>i', { scaleY: 0, ease: 'none', scrollTrigger: { trigger: '#path', start: 'top 75%', end: 'bottom 65%', scrub: .6 } });
   gsap.from('.top img', { rotation: -14, scale: .7, ease: 'back.out(2)', duration: 1, scrollTrigger: { trigger: '.top', start: 'top 80%' } });
 }
 let closing = -1;
