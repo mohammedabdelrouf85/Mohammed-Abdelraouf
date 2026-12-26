@@ -6,11 +6,11 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 gsap.registerPlugin(ScrollTrigger);
 root.classList.add('js'); if (calm) root.classList.add('calm');
 
-const C = { red: '#f2452b', ink: '#2b0b14', butter: '#ffc83d', lilac: '#c9b8ff', pink: '#ffb5c2', white: '#ffffff', wine: '#8f1830' };
+const C = { red: '#ff4a2b', ink: '#2b0b14', butter: '#ffc83d', lilac: '#c9b8ff', pink: '#ffb5c2', white: '#ffffff', wine: '#8f1830' };
 const END = 500, LAST = 620;                                  // 500..620 is the closing shot in the contact part
 const KEYS = [0, 100, 200, 300, 400, 500, 620];               // the frame on which each shape is complete
-const GROUND = [C.red, C.butter, C.pink, C.ink, C.lilac, C.white, C.red];
-const FG = [C.ink, C.ink, C.ink, C.white, C.ink, C.ink, C.ink];
+const GROUND = ['#14070b', '#170f05', '#1a0810', '#0b0a12', '#100c20', '#14070b', '#14070b'];   // dark all the way, one tint per scene
+const GLOW = ['#5a1622', '#54390b', '#5c1c35', '#33204d', '#3a2c78', '#4a1a26', '#5a1622'];       // the light behind the blocks
 const film = { f: 0, intro: calm ? 1 : 0 };
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
@@ -18,20 +18,23 @@ const HOLD = .3;                                              // part of each st
 const at = f => { let k = 0; while (k < KEYS.length - 2 && f >= KEYS[k + 1]) k++; const t = (f - KEYS[k]) / (KEYS[k + 1] - KEYS[k]); return [k, clamp((t - HOLD) / (1 - HOLD))]; };
 
 /* ---------- shapes: lists of [x, y, z, colour, size] ---------- */
-const px = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-function word(text, rows, paint, depth = 2) {                 // letters read from a small picture of the word
-  const S = 8, font = `900 ${rows * S}px Rubik, "Segoe UI", Tahoma, sans-serif`; px.font = font;
-  const W = Math.ceil(px.measureText(text).width / S) + 4, H = Math.ceil(rows * 1.9);
-  px.canvas.width = W * S; px.canvas.height = H * S; px.font = font; px.textBaseline = 'middle'; px.textAlign = 'center'; px.direction = /[؀-ۿ]/.test(text) ? 'rtl' : 'ltr';
-  px.fillText(text, W * S / 2, H * S / 2); const d = px.getImageData(0, 0, W * S, H * S).data, on = [];
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let n = 0; for (let j = 1; j < S; j += 2) for (let i = 1; i < S; i += 2) if (d[((y * S + j) * W * S + x * S + i) * 4 + 3] > 120) n++; if (n >= 8) on.push([x, y]); }
-  const xs = on.map(p => p[0]), ys = on.map(p => p[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, out = [];
-  for (let z = 0; z < depth; z++) for (const [x, y] of on) out.push([x - cx, cy - y, -z, paint(z, x - cx, cy - y), 1]);
-  return out;
+const ABC = {                                                 // drawn by hand on a 9 by 15 grid, so every edge is clean
+  R: 'xxxxxxx..|xxxxxxxx.|xxxxxxxxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxxxxxxxx|xxxxxxxx.|xxxxxxx..|xxx.xxx..|xxx.xxxx.|xxx..xxx.|xxx..xxxx|xxx...xxx',
+  A: '..xxxxx..|.xxxxxxx.|xxxxxxxxx|xxxx.xxxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxxxxxxxx|xxxxxxxxx|xxxxxxxxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx',
+  O: '..xxxxx..|.xxxxxxx.|xxxxxxxxx|xxxx.xxxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxxx.xxxx|xxxxxxxxx|.xxxxxxx.|..xxxxx..',
+  U: 'xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxxx.xxxx|xxxxxxxxx|.xxxxxxx.|..xxxxx..',
+  F: 'xxxxxxxxx|xxxxxxxxx|xxxxxxxxx|xxx......|xxx......|xxx......|xxxxxxxx.|xxxxxxxx.|xxxxxxxx.|xxx......|xxx......|xxx......|xxx......|xxx......|xxx......',
+  H: 'xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxxxxxxxx|xxxxxxxxx|xxxxxxxxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx|xxx...xxx',
+  E: 'xxxxxxxxx|xxxxxxxxx|xxxxxxxxx|xxx......|xxx......|xxx......|xxxxxxxx.|xxxxxxxx.|xxxxxxxx.|xxx......|xxx......|xxx......|xxxxxxxxx|xxxxxxxxx|xxxxxxxxx',
+  L: 'xxx......|xxx......|xxx......|xxx......|xxx......|xxx......|xxx......|xxx......|xxx......|xxx......|xxx......|xxx......|xxxxxxxxx|xxxxxxxxx|xxxxxxxxx' };
+function word(text, face) {                                   // bright face, red body, three blocks deep
+  const o = [], half = (text.length * 11 - 3) / 2;
+  [...text].forEach((l, n) => ABC[l].split('|').forEach((r, y) => [...r].forEach((c, x) => { if (c === 'x') for (let z = 0; z < 3; z++) o.push([n * 11 + x - half, 7 - y, 1 - z, z ? C.red : face, 1]); })));
+  return o;
 }
 function chart() {
   const o = [], h = [3, 5, 4, 7, 9, 8, 12, 16];
-  h.forEach((n, i) => { for (let y = 0; y < n; y++) for (let x = 0; x < 3; x++) for (let z = 0; z < 3; z++) { if (x === 1 && z === 1 && y < n - 1) continue; o.push([i * 4.2 - 14.7 + x - 1, y - 7, z - 1, i === 7 ? C.red : i % 2 ? C.ink : C.wine, 1]); } });
+  h.forEach((n, i) => { for (let y = 0; y < n; y++) for (let x = 0; x < 3; x++) for (let z = 0; z < 3; z++) { if (x === 1 && z === 1 && y < n - 1) continue; o.push([i * 4.2 - 14.7 + x - 1, y - 7, z - 1, i === 7 ? C.red : i % 2 ? C.butter : C.pink, 1]); } });
   for (let x = -18; x <= 18; x++) for (let z = -3; z <= 3; z++) o.push([x, -8.1, z, C.white, 1]);
   return o;
 }
@@ -57,14 +60,14 @@ function data() {
   for (let t = 0; t < 3; t++) for (let y = 0; y < 4; y++) for (let x = -9; x <= 9; x++) for (let z = -9; z <= 9; z++) {
     const r = Math.hypot(x, z); if (r > R || (r < R - 1.15 && !(y === 3))) continue; if (y !== 3 && z < -4) continue;
     if (y === 3 && t < 2 && r < R - 2.2) continue;
-    o.push([x, t * 6 + y - 7.5, z, y === 1 ? (t === 0 ? C.butter : t === 1 ? C.white : C.red) : [C.ink, C.ink, C.ink][t], 1]);
+    o.push([x, t * 6 + y - 7.5, z, y === 1 ? (t === 0 ? C.butter : t === 1 ? C.white : C.red) : C.lilac, 1]);
   } return o;
 }
 function browser() {
   const o = [], W = 35, H = 23, box = (x0, x1, y0, y1, c, z) => { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) o.push([x - (W - 1) / 2, (H - 1) / 2 - y, z, c, 1]); };
-  box(0, W - 1, 0, 2, C.ink, 0); box(0, 0, 3, H - 1, C.ink, 0); box(W - 1, W - 1, 3, H - 1, C.ink, 0); box(1, W - 2, H - 1, H - 1, C.ink, 0);
-  box(2, 2, 1, 1, C.red, 1); box(4, 4, 1, 1, C.butter, 1); box(6, 6, 1, 1, C.lilac, 1); box(10, 29, 1, 1, C.white, .6);
-  box(3, 17, 5, 13, C.red, .5); box(20, 31, 5, 6, C.ink, 0); box(20, 28, 8, 8, C.pink, 0); box(20, 30, 10, 10, C.pink, 0); box(20, 25, 12, 13, C.butter, .8);
+  box(0, W - 1, 0, 2, C.lilac, 0); box(0, 0, 3, H - 1, C.lilac, 0); box(W - 1, W - 1, 3, H - 1, C.lilac, 0); box(1, W - 2, H - 1, H - 1, C.lilac, 0);
+  box(2, 2, 1, 1, C.red, 1); box(4, 4, 1, 1, C.butter, 1); box(6, 6, 1, 1, C.pink, 1); box(10, 29, 1, 1, C.white, .6);
+  box(3, 17, 5, 13, C.red, .5); box(20, 31, 5, 6, C.white, 0); box(20, 28, 8, 8, C.pink, 0); box(20, 30, 10, 10, C.pink, 0); box(20, 25, 12, 13, C.butter, .8);
   box(3, 11, 16, 20, C.butter, .5); box(13, 21, 16, 20, C.lilac, .5); box(23, 31, 16, 20, C.pink, .5); return o;
 }
 
@@ -88,8 +91,7 @@ function studio() {                                           // softboxes that 
   const pm = new T.PMREMGenerator(gl), t = pm.fromScene(s, .03).texture; pm.dispose(); return t;
 }
 function shapes() {
-  const ar = root.lang === 'ar', name = word('رؤوف', 19, z => z ? C.butter : C.white, 2);
-  const list = [name, chart(), chat(), code(), data(), browser(), word(ar ? 'أهلا' : 'Hello', ar ? 19 : 15, z => z ? C.butter : C.white, 2)];
+  const list = [word('RAOUF', C.butter), chart(), chat(), code(), data(), browser(), word('HELLO', C.butter)];
   const was = N; N = Math.max(...list.map(l => l.length));
   const rgb = {}; for (const k in C) rgb[C[k]] = new T.Color(C[k]);
   forms = []; cols = []; need = [];
@@ -105,29 +107,29 @@ function shapes() {
   dirty = true;
 }
 //        where the shape stands: turn y, turn x, share of width, share of height, shift x, shift y (wide screens), then the same for phones
-const POSE = [[-.3, .1, .74, .47, 0, .18, .86, .4, 0, .2], [.55, .28, .44, .62, .24, .02, .84, .4, 0, .2], [-.38, .06, .4, .6, .24, .02, .74, .4, 0, .2], [.42, .1, .43, .6, .24, .02, .84, .36, 0, .2], [.3, .42, .38, .62, .24, .02, .7, .4, 0, .2], [-.4, .1, .43, .6, .24, .02, .86, .38, 0, .2], [.28, .08, .62, .4, 0, .23, .82, .34, 0, .22]];
+const POSE = [[-.32, .12, .8, .42, 0, .17, .86, .4, 0, .2], [.55, .28, .44, .62, .24, .02, .84, .4, 0, .2], [-.38, .06, .4, .6, .24, .02, .74, .4, 0, .2], [.42, .1, .43, .6, .24, .02, .84, .36, 0, .2], [.3, .42, .38, .62, .24, .02, .7, .4, 0, .2], [-.4, .1, .43, .6, .24, .02, .86, .38, 0, .2], [.28, .08, .62, .4, 0, .23, .82, .34, 0, .22]];
 const M = [], tmp = {};
 function init() {
   gl.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
   scene = new T.Scene(); scene.environment = studio(); group = new T.Group(); scene.add(group); cam = new T.PerspectiveCamera(28, 1, 1, 400);
   const sun = new T.DirectionalLight('#ffffff', 2.1); sun.position.set(-11, 17, 40); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 5; sun.shadow.bias = -.0012; sun.shadow.normalBias = .05;
   Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 110 }); scene.add(sun, new T.AmbientLight('#ffffff', .45));
-  const wall = new T.Mesh(new T.PlaneGeometry(400, 400), new T.ShadowMaterial({ color: C.ink, opacity: .26 })); wall.position.z = -7; wall.receiveShadow = true; scene.add(wall); init.wall = wall;
+  const wall = new T.Mesh(new T.PlaneGeometry(400, 400), new T.ShadowMaterial({ color: '#000000', opacity: .5 })); wall.position.z = -7; wall.receiveShadow = true; scene.add(wall); init.wall = wall;
   tmp.o = new T.Object3D(); shapes(); size();
 }
 function size() { W = innerWidth; H = Math.max($('#gl').clientHeight, 1); small = W <= 760; gl.setSize(W, H, false); cam.aspect = W / H; dirty = true; }
 
 function pose(k) {                                            // camera distance that gives shape k its share of the screen
   const p = POSE[k], s = small ? 6 : 2, t = Math.tan(cam.fov * Math.PI / 360), [w, h] = need[k], turn = Math.cos(p[0]) * w + Math.abs(Math.sin(p[0])) * 4;
-  const d = Math.max(turn / (t * cam.aspect * p[s]), h / (t * p[s + 1])) + 4, rtl = root.dir === 'rtl' ? -1 : 1;
-  return [p[0] * rtl, p[1], d, p[s + 2] * rtl, p[s + 3]];
+  const d = Math.max(turn / (t * cam.aspect * p[s]), h / (t * p[s + 1])) + 4;
+  return [p[0], p[1], d, p[s + 2], p[s + 3]];
 }
 function draw(time) {
   const f = film.f, [k, raw] = at(f), A = forms[k], B = forms[k + 1], ca = cols[k], cb = cols[k + 1], o = tmp.o, m = mesh.instanceMatrix.array, c = mesh.instanceColor.array;
   const pa = pose(k), pb = pose(k + 1), e = ease(raw), v = i => i === 2 ? pa[2] * (pb[2] / pa[2]) ** e * (1 + .16 * Math.sin(e * Math.PI)) : mix(pa[i], pb[i], e);
   const intro = film.intro, live = calm ? 0 : 1, d = v(2);
   group.rotation.y = v(0) + (f - KEYS[k]) * .0012 + ptr.x * .16 * live; group.rotation.x = v(1) - ptr.y * .1 * live;
-  init.wall.position.z = -8; init.wall.material.opacity = k === 3 && raw < .5 || k === 2 && raw > .5 ? .5 : .24;
+  init.wall.position.z = -8;
   cam.position.set(0, 0, d); cam.setViewOffset(W, H, -v(3) * W, v(4) * H, W, H);
   // the pointer, on the plane of the blocks
   const t = Math.tan(cam.fov * Math.PI / 360), wx = (ptr.x - v(3) * 2) * t * d * cam.aspect, wy = (ptr.y - v(4) * 2) * t * d, R = d * .075;
@@ -144,10 +146,10 @@ function draw(time) {
   }
   mesh.instanceMatrix.needsUpdate = mesh.instanceColor.needsUpdate = true; gl.render(scene, cam);
 }
-const mixG = GROUND.slice(1).map((g, i) => gsap.utils.interpolate(GROUND[i], g)), mixF = FG.slice(1).map((g, i) => gsap.utils.interpolate(FG[i], g));
+const mixG = GROUND.slice(1).map((g, i) => gsap.utils.interpolate(GROUND[i], g)), mixL = GLOW.slice(1).map((g, i) => gsap.utils.interpolate(GLOW[i], g));
 let shown = -1;
-function paint() {                                            // ground, text colour and counter follow the frame
-  const [k, raw] = at(film.f), e = clamp((raw - .2) / .5); root.style.setProperty('--ground', mixG[k](e)); root.style.setProperty('--fg', mixF[k](clamp((raw - .4) / .2)));
+function paint() {                                            // ground, glow and counter follow the frame
+  const [k, raw] = at(film.f), e = clamp((raw - .2) / .5); root.style.setProperty('--ground', mixG[k](e)); root.style.setProperty('--glow', mixL[k](e)); root.style.setProperty('--gx', small ? '50%' : mix(50 + POSE[k][4] * 100, 50 + POSE[k + 1][4] * 100, e) + '%');
   const n = Math.round(Math.min(film.f, END)); if (n !== shown) { shown = n; $('#fr').textContent = n; $('.clips i').style.left = n / END * 100 + '%'; }
 }
 
@@ -182,7 +184,7 @@ if (!calm) {
     if (all[i + 1]) gsap.to(b.querySelector('.in'), { scale: .9, y: -40, ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top bottom', end: 'top top', scrub: true } });
   });
   $$('.card').forEach((c, i) => gsap.from(c, { y: 60 + i % 3 * 50, ease: 'none', scrollTrigger: { trigger: '.grid', start: 'top bottom', end: 'top 35%', scrub: 1 } }));
-  $$('.side').forEach((s, i) => gsap.from(s.children, { x: () => (i ? 90 : -90) * (root.dir === 'rtl' ? -1 : 1), stagger: .1, ease: 'power2.out', scrollTrigger: { trigger: s, start: 'top 90%', end: 'top 30%', scrub: 1, invalidateOnRefresh: true } }));
+  $$('.side').forEach((s, i) => gsap.from(s.children, { x: () => (i ? 90 : -90), stagger: .1, ease: 'power2.out', scrollTrigger: { trigger: s, start: 'top 90%', end: 'top 30%', scrub: 1, invalidateOnRefresh: true } }));
   $$('.rail i').forEach(r => gsap.from(r, { scaleX: 0, duration: 1.3, ease: 'power4.out', scrollTrigger: { trigger: r, start: 'top 88%' } }));
   gsap.from('.top img', { rotation: -14, scale: .7, ease: 'back.out(2)', duration: 1, scrollTrigger: { trigger: '.top', start: 'top 80%' } });
 }
@@ -203,12 +205,11 @@ function tick(time) {
   film.f = keep;
 }
 window.__film = { film, draw: t => { paint(); if (mesh) draw(t || 0); }, stop: () => gsap.ticker.remove(tick) };   // for tests
-const font = document.fonts ? Promise.race([Promise.all([document.fonts.load('900 40px Rubik', 'رؤوف أهلا'), document.fonts.load('900 40px Rubik', 'Hello')]), new Promise(r => setTimeout(r, 2500))]).catch(() => 0) : Promise.resolve();
-font.then(() => {
+{
   if (gl) try { init(); } catch (e) { console.warn(e); mesh = null; }
   ScrollTrigger.refresh(); gsap.ticker.add(tick);
   if (!calm) { gsap.to(film, { intro: 1, duration: 2.3, ease: 'power1.out' }); if (scrollY < 40) gsap.from('header>*', { y: -90, duration: 1, stagger: .1, ease: 'power3.out', delay: .3 }); }
   addEventListener('resize', () => { if (mesh) size(); });
-  addEventListener('langchange2', () => { if (mesh) shapes(); ScrollTrigger.refresh(); });
-});
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+}
 })();
