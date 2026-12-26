@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mohammed Abdelraouf</title>
-<meta name="claude:search" content="A dark personal portfolio of a business student and web developer. Scrolling plays a 500-frame 3D film in which glossy blocks spell a name, then rebuild into a bar chart, a chat bubble, a code tag, a database and a browser window. Below it are live projects, work history, skills and contact details. Deep dark grounds with bright red, yellow and lilac, GSAP and Three.js motion.">
+<meta name="claude:search" content="A dark personal portfolio of a business student and web developer. Scrolling plays a 500-frame 3D film in which glossy blocks spell a name, then rebuild into a bar chart, a chat bubble, a code tag, a database and a browser window. Below it are projects running live in device frames, work history, skills and contact details. Deep dark grounds with bright red, yellow and lilac, GSAP and Three.js motion.">
 <meta name="description" content="Mohammed Abdelraouf, business information systems student and web developer in Egypt. Projects, work and contact.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314070b'/%3E%3Cpath d='M7 18h5v7H7zM14 12h5v13h-5zM21 6h5v19h-5z' fill='%23ffc83d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,16 +71,26 @@ h1{font-size:clamp(46px,8vw,124px);line-height:.93}
 .big ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:20px;font-weight:700;color:var(--ac)}
 .persp{perspective:1500px}
 .shot{border-radius:18px;overflow:hidden;background:#0008;box-shadow:0 0 0 7px #ffffff26,0 50px 80px -30px #000a;will-change:transform}
-.shot img{width:100%}
+.bar{display:flex;align-items:center;gap:7px;height:52px;padding:0 6px 0 16px;background:#0b0710;font-size:14px}
+.bar i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--red)}.bar i+i{background:var(--butter)}.bar i+i+i{background:var(--lilac)}
+.bar span{flex:1;padding:0 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#ffffffb8}
+.bar button{flex:none;min-height:44px;padding:0 16px;border-radius:12px;font-weight:700;color:var(--butter)}.bar button:hover{background:#ffffff14}
+.view{position:relative;aspect-ratio:1280/800;overflow:hidden;background:#0b0710}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.view iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;opacity:0;transition:opacity .6s}.view iframe.ok{opacity:1}
+.view .cover{position:absolute;inset:0;width:100%;cursor:pointer}.held .cover{display:none}
+.shot.held{transform:none!important;box-shadow:0 0 0 7px var(--butter),0 50px 80px -30px #000a}
+@media(max-width:760px){.view{aspect-ratio:390/600}}
 @media(min-width:900px) and (min-height:640px){.js .big{position:sticky;top:0}.big .in{min-height:100vh}}
 @media(max-width:860px){.big .in{grid-template-columns:minmax(0,1fr);min-height:0}.big .persp{order:-1}}
 
 #more{background:#1a1430;padding:clamp(70px,9vw,130px) 0;border-radius:36px 36px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 26px;padding:0 var(--g)}
-.card{display:block;text-decoration:none;perspective:900px}
-.card div{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px #ffffff24,0 26px 40px -22px #000;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.card strong{display:block;margin-top:18px;font-size:23px;font-weight:900;line-height:1.25}.card strong+span{display:block;margin-top:4px;color:var(--soft)}.head p,.side span,.big p{color:#ffffffd1}
-.card:hover strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.picker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:30px 4vw;align-items:center;padding:0 var(--g)}
+.names{display:grid}.names button{text-align:start;padding:13px 0;border-top:2px solid #ffffff2e;font-size:clamp(19px,1.9vw,25px);font-weight:700;line-height:1.3;color:#ffffffa6;transition:color .3s,padding .4s cubic-bezier(.22,1,.36,1)}
+.names button:hover{color:#fff}.names button[aria-pressed=true]{color:var(--butter);padding-inline-start:16px}
+.names span{display:none;font-size:16px;font-weight:400;line-height:1.5;color:#ffffffd1}.names [aria-pressed=true] span{display:block}
+.picker .row{margin-top:20px}
+@media(max-width:860px){.picker{grid-template-columns:minmax(0,1fr)}.picker .shot{order:-1}}
 
 /* what I do */
 #skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden;background:#2a0d0b}
@@ -171,12 +181,12 @@ footer{margin-top:34px;padding-top:16px;border-top:2px solid #ffffff38;font-size
 
 <section id="work" class="solid">
   <div class="head"><h2>Projects you can open now</h2>
-  <p>The code for all of them is on GitHub.</p></div>
+  <p>Each one is running in its frame. Press Try it to use it yourself.</p></div>
   <div id="bigs"></div>
 </section>
 <section id="more" class="solid">
   <div class="head"><h2>More builds</h2><p>Some are practice designs for famous brands, not work for those companies.</p></div>
-  <div class="grid" id="cards"></div>
+  <div class="picker"><div><div class="names" id="names"></div><div class="row"><a class="btn lite" id="openit" href="#">Open the site</a><a class="btn line" id="codeit" href="#">See the code</a></div></div><div class="shot" id="player"></div></div>
 </section>
 
 <section id="skills" class="solid">
@@ -214,13 +224,13 @@ footer{margin-top:34px;padding-top:16px;border-top:2px solid #ffffff38;font-size
 { // words first: projects work even if no library loads
 const P='https://mohammedabdelrouf85.github.io/',G='https://github.com/mohammedabdelrouf85/';
 const bigs=[
- {n:'MTI-Study',i:'mti',u:P+'mti-study/',g:'mti-study',bg:'#1c1e58',ac:'#ffe291',t:['React','Vite','Supabase','Postgres'],
+ {n:'MTI-Study',i:'mti',p:'proto/mti/',u:P+'mti-study/',g:'mti-study',bg:'#1c1e58',ac:'#ffe291',t:['React','Vite','Supabase','Postgres'],
   en:'A free study site for third-year students at MTI University: lessons, flashcards, exams, duels between classmates and a plan for the night before. In Arabic and English.'},
- {n:'Health Vibe AI',i:'health',u:'https://healthvibes.app/',g:'Health-Vibe',bg:'#062e2d',ac:'#7ff0dc',t:['Node.js','Firebase','Flutter','Python'],
+ {n:'Health Vibe AI',i:'health',p:'proto/health/',u:'https://healthvibes.app/',g:'Health-Vibe',bg:'#062e2d',ac:'#7ff0dc',t:['Node.js','Firebase','Flutter','Python'],
   en:'Respiratory assessment where a doctor reviews every case before the patient gets a report. A team project with accounts for patients, doctors and clinics. The model is trained on synthetic data and has not been clinically validated.'},
- {n:'Heroes Gym',i:'heroes',u:P+'Heros/',g:'Heros',bg:'#1d1330',ac:'#c7adff',t:['JavaScript','GSAP','ScrollTrigger','Lenis'],
+ {n:'Heroes Gym',i:'heroes',p:P+'Heros/',u:P+'Heros/',g:'Heros',bg:'#1d1330',ac:'#c7adff',t:['JavaScript','GSAP','ScrollTrigger','Lenis'],
   en:'An Arabic site for a gym in Giza: training zones, memberships, VIP services and supplements, with a layered opening scene and smooth scrolling throughout.'},
- {n:'MathLoop',i:'math',u:P+'MathLoop/',g:'MathLoop',bg:'#0a1b29',ac:'#5fe8c0',t:['React','Vite','Tailwind CSS','Framer Motion'],
+ {n:'MathLoop',i:'math',p:'proto/math/',u:P+'MathLoop/',g:'MathLoop',bg:'#0a1b29',ac:'#5fe8c0',t:['React','Vite','Tailwind CSS','Framer Motion'],
   en:'An endless mental maths game against the clock. Streaks, coins and power-ups keep it moving, and it gets harder as you improve.'}];
 const cards=[
  ['Art Corner','art','art-corner','A bilingual café site with a filterable menu and jazz generated in the browser.'],
@@ -230,14 +240,17 @@ const cards=[
  ['Mac Masr','mac','MacMasr','Practice build: a fast-food ordering page in Arabic.'],
  ['Gaming Zone','gaming','Gaming-Zone','The first site I made, in September 2025.']];
 const $=i=>document.getElementById(i);
-$('bigs').innerHTML=bigs.map(b=>`<article class="big" style="--bg:${b.bg};--ac:${b.ac}"><div class="in"><div><h3 dir="ltr" style="text-align:start"><bdi>${b.n}</bdi></h3><p >${b.en}</p><ul>${b.t.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn lite" href="${b.u}" >Open the site</a><a class="btn line" href="${G+b.g}" >See the code</a></div></div><div class="persp"><div class="shot"><img src="img/${b.i}.jpg" width="1280" height="800" alt="${b.n}"></div></div></div></article>`).join('');
-$('cards').innerHTML=cards.map(c=>`<a class="card" href="${P+c[2]}/"><div><img src="img/${c[1]}.jpg" width="900" height="562" alt="" loading="lazy"></div><strong><bdi>${c[0]}</bdi></strong><span >${c[3]}</span></a>`).join('');
+$('bigs').innerHTML=bigs.map(b=>`<article class="big" style="--bg:${b.bg};--ac:${b.ac}"><div class="in"><div><h3 dir="ltr" style="text-align:start"><bdi>${b.n}</bdi></h3><p >${b.en}</p><ul>${b.t.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn lite" href="${b.u}" >Open the site</a><a class="btn line" href="${G+b.g}" >See the code</a></div></div><div class="persp"><div class="shot" data-n="${b.n}" data-i="${b.i}" data-p="${b.p}" data-u="${b.u}"></div></div></div></article>`).join('');
+$('names').innerHTML=cards.map((c,i)=>`<button type="button" aria-pressed="${!i}">${c[0]}<span>${c[3]}</span></button>`).join('');
+const show=i=>{const c=cards[i],p=$('player');[...$('names').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));Object.assign(p.dataset,{n:c[0],i:c[1],p:P+c[2]+'/',u:P+c[2]+'/'});$('openit').href=P+c[2]+'/';$('codeit').href=G+c[2];window.device?.(p)};
+[...$('names').children].forEach((b,i)=>b.onclick=()=>show(i));show(0);
 const clips=['Name','Business','Customers','Code','Data','Online'];
 $('clips').innerHTML=clips.map(c=>`<button type="button" aria-label="${c}">${c}</button>`).join('')+'<i></i>';
 $('copy').onclick=async()=>{const b=$('copy');let ok=true;try{await navigator.clipboard.writeText('mohammedabdelrouf85@gmail.com')}catch{ok=false}
  b.textContent=ok?'Copied':'Copy it below';setTimeout(()=>b.textContent='Copy email',1800)};
 }
 </script>
+<script src="proto.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>

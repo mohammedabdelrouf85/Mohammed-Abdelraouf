@@ -183,7 +183,7 @@ if (!calm) {
     gsap.fromTo(b.querySelector('.shot'), { rotationX: 34, rotationY: i % 2 ? -14 : 14, y: 90, scale: .9 }, { rotationX: 0, rotationY: i % 2 ? 5 : -5, y: 0, scale: 1, ease: 'power2.out', scrollTrigger: { trigger: b, start: 'top 95%', end: 'top 5%', scrub: 1 } });
     if (all[i + 1]) gsap.to(b.querySelector('.in'), { scale: .9, y: -40, ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top bottom', end: 'top top', scrub: true } });
   });
-  $$('.card').forEach((c, i) => gsap.from(c, { y: 60 + i % 3 * 50, ease: 'none', scrollTrigger: { trigger: '.grid', start: 'top bottom', end: 'top 35%', scrub: 1 } }));
+  gsap.from('#player', { rotationY: -16, y: 80, ease: 'power2.out', scrollTrigger: { trigger: '#player', start: 'top 95%', end: 'top 35%', scrub: 1 } });
   $$('.side').forEach((s, i) => gsap.from(s.children, { x: () => (i ? 90 : -90), stagger: .1, ease: 'power2.out', scrollTrigger: { trigger: s, start: 'top 90%', end: 'top 30%', scrub: 1, invalidateOnRefresh: true } }));
   $$('.rail i').forEach(r => gsap.from(r, { scaleX: 0, duration: 1.3, ease: 'power4.out', scrollTrigger: { trigger: r, start: 'top 88%' } }));
   gsap.from('.top img', { rotation: -14, scale: .7, ease: 'back.out(2)', duration: 1, scrollTrigger: { trigger: '.top', start: 'top 80%' } });
@@ -192,7 +192,6 @@ let closing = -1;
 if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calm) {
   addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth * 2 - 1; ptr.ty = 1 - e.clientY / innerHeight * 2; ptr.ton = 1; }, { passive: true });
   document.addEventListener('pointerleave', () => { ptr.ton = 0; });
-  for (const c of $$('.card')) { c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 16 + 'deg'); c.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 14 + 'deg'); }); c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }); }
 }
 
 /* ---------- run ---------- */
