@@ -173,6 +173,10 @@ if (!calm) {
   tl.set({}, {}, END);
   play.onclick = () => { if (run) return stop(); const from = film.f > END - 4 ? 0 : film.f, p = { y: yOf(from) }; if (!from) go(p.y, { immediate: true }); play.classList.add('on');
     run = gsap.to(p, { y: yOf(END), duration: Math.max(1, 20 * (1 - from / END)), ease: 'none', onUpdate: () => lenis ? lenis.scrollTo(p.y, { immediate: true, force: true }) : scrollTo(0, p.y), onComplete: stop }); };
+  addEventListener('keydown', e => {                          // the strip is hidden, so its buttons answer to keys
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    const b = e.key.toLowerCase() === 'p' ? play : $$('.clips button')[+e.key - 1]; if (b) { e.stopImmediatePropagation(); b.click(); }
+  });
   for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (run && !play.contains(e.target)) stop(); }, { passive: true });
   $$('.clips button').forEach((b, i) => { b.onclick = () => { stop(); go(yOf(Math.min(KEYS[i] + 8, END)), { duration: 1.8 }); }; });
 

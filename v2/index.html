@@ -39,7 +39,7 @@ header nav button{font-weight:700}
 /* the film: 500 frames, one long scroll */
 #film{position:relative;height:760vh;z-index:1}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--fg)}
-.scene{position:absolute;inset:0;padding:84px var(--g) 116px;display:flex;pointer-events:none}
+.scene{position:absolute;inset:0;padding:84px var(--g) 56px;display:flex;pointer-events:none}
 .scene :is(a,button){pointer-events:auto}
 .scene>div{width:min(470px,41vw);margin-block:auto}
 .scene p{color:var(--soft);margin-top:18px;font-size:clamp(17px,1.45vw,21px);line-height:1.55}
@@ -48,7 +48,8 @@ header nav button{font-weight:700}
 #s0>div{margin:0;width:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px 5vw;align-items:end}
 h1{font-size:clamp(46px,8vw,124px);line-height:.93}
 #s0 p{margin:0 0 20px}
-.strip{position:absolute;inset:auto var(--g) 22px;display:flex;align-items:center;gap:14px;direction:ltr}
+/* the strip still runs the film (keys: P plays, 1 to 6 jump) but visitors do not see it */
+.strip{visibility:hidden;position:absolute;inset:auto var(--g) 22px;display:flex;align-items:center;gap:14px;direction:ltr}
 .strip .play{flex:none;width:52px;height:52px;border-radius:14px;background:var(--fg);color:var(--ground);display:grid;place-items:center;padding:0}
 .strip svg{width:22px;height:22px;fill:currentColor}.strip .play .b,.strip .play.on .a{display:none}.strip .play.on .b{display:block}
 .clips{position:relative;flex:1;display:flex;gap:4px;height:52px}
@@ -56,7 +57,7 @@ h1{font-size:clamp(46px,8vw,124px);line-height:.93}
 .clips i{position:absolute;inset:-5px auto -5px 0;width:4px;margin-left:-2px;border-radius:4px;background:var(--fg);pointer-events:none;box-shadow:0 0 0 3px var(--ground)}
 .count{flex:none;width:104px;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;text-align:end}
 @media(max-width:760px){
-.scene{align-items:flex-end;padding-bottom:104px}.scene>div{width:100%;margin:0}
+.scene{align-items:flex-end;padding-bottom:44px}.scene>div{width:100%;margin:0}
 #s0>div{grid-template-columns:minmax(0,1fr);gap:14px}.scene p{margin-top:12px}#s0 p{margin-bottom:16px}
 .clips button{font-size:0;padding:0}.count{width:auto;font-size:14px}}
 @media(max-height:560px){.scene p{font-size:15px}h1{font-size:44px}}
