@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohammed Abdelraouf</title>
+<meta name="claude:search" content="A bilingual English and Arabic personal portfolio of a business student and web developer. Scrolling plays a 500-frame 3D film in which glossy blocks spell a name, then rebuild into a bar chart, a chat bubble, a code tag, a database and a browser window. Below it are live projects, work history, skills and contact details. Bold flat colour, GSAP and Three.js motion.">
+<meta name="description" content="Mohammed Abdelraouf, business information systems student and web developer in Egypt. Projects, work and contact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f2452b'/%3E%3Cpath d='M7 18h5v7H7zM14 12h5v13h-5zM21 6h5v19h-5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--red:#f2452b;--ink:#2b0b14;--butter:#ffc83d;--lilac:#c9b8ff;--pink:#ffb5c2;--white:#fff;--ground:#f2452b;--fg:#2b0b14;--g:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ink)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 Rubik,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+[lang=ar] :is(h1,h2,h3){letter-spacing:0;line-height:1.25}
+h2{font-size:clamp(34px,5.4vw,72px)}h3{font-size:clamp(28px,3.6vw,50px)}
+p{text-wrap:pretty}img{display:block;max-width:100%;height:auto}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 26px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+.btn.lite{background:#fff;color:var(--ink)}.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:active{transform:scale(.95)}@media(hover:hover){.btn:hover{transform:translateY(-3px)}}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none}
+.solid{position:relative;z-index:2}
+header{position:fixed;z-index:9;inset:14px var(--g) auto;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+header>*{pointer-events:auto;background:#fff;box-shadow:0 8px 26px -8px #2b0b1455;color:var(--ink);border-radius:14px}
+header .me{display:flex;align-items:center;min-height:48px;padding:0 18px;font-weight:900;text-decoration:none;white-space:nowrap}
+header nav{display:flex;align-items:center;padding:0 6px}
+header nav :is(a,button){display:flex;align-items:center;min-height:48px;padding:0 13px;font-weight:500;font-size:16px;text-decoration:none;white-space:nowrap}
+header nav button{font-weight:700}
+@media(max-width:700px){header nav a:not(.keep){display:none}}
+
+/* the film: 500 frames, one long scroll */
+#film{position:relative;height:760vh;z-index:1}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--fg)}
+.scene{position:absolute;inset:0;padding:84px var(--g) 116px;display:flex;pointer-events:none}
+.scene :is(a,button){pointer-events:auto}
+.scene>div{width:min(470px,41vw);margin-block:auto}
+.scene p{margin-top:18px;font-size:clamp(17px,1.45vw,21px);line-height:1.55}
+.js .scene:not(#s0){visibility:hidden}
+#s0{align-items:flex-end}
+#s0>div{margin:0;width:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px 5vw;align-items:end}
+h1{font-size:clamp(46px,8vw,124px);line-height:.93}[lang=ar] h1{line-height:1.12}
+#s0 p{margin:0 0 20px}
+.strip{position:absolute;inset:auto var(--g) 22px;display:flex;align-items:center;gap:14px;direction:ltr}
+.strip .play{flex:none;width:52px;height:52px;border-radius:14px;background:var(--fg);color:var(--ground);display:grid;place-items:center;padding:0}
+.strip svg{width:22px;height:22px;fill:currentColor}.strip .play .b,.strip .play.on .a{display:none}.strip .play.on .b{display:block}
+.clips{position:relative;flex:1;display:flex;gap:4px;height:52px}
+.clips button{flex:1;border-radius:9px;padding:0 10px;font-size:14px;font-weight:500;text-align:center;overflow:hidden;white-space:nowrap;box-shadow:inset 0 0 0 2px var(--fg)}
+.clips i{position:absolute;inset:-5px auto -5px 0;width:4px;margin-left:-2px;border-radius:4px;background:var(--fg);pointer-events:none;box-shadow:0 0 0 3px var(--ground)}
+.count{flex:none;width:104px;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;text-align:end}
+@media(max-width:760px){
+.scene{align-items:flex-end;padding-bottom:104px}.scene>div{width:100%;margin:0}
+#s0>div{grid-template-columns:minmax(0,1fr);gap:14px}.scene p{margin-top:12px}#s0 p{margin-bottom:16px}
+.clips button{font-size:0;padding:0}.count{width:auto;font-size:14px}}
+@media(max-height:560px){.scene p{font-size:15px}h1{font-size:44px}}
+
+/* projects */
+#work{background:#fff;padding-top:clamp(70px,10vw,150px)}
+.head{padding:0 var(--g) clamp(36px,5vw,70px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px 5vw;align-items:end}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.big{position:relative;color:#fff;background:var(--bg);border-radius:36px 36px 0 0;overflow:hidden;transform-origin:50% 0}
+.big .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 5vw;align-items:center;padding:clamp(48px,7vw,96px) var(--g);min-height:min(100vh,860px)}
+.big p{margin:18px 0 0;font-size:18px;max-width:34em}.big .row{margin-top:28px}
+.big ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:20px;font-weight:700;color:var(--ac)}
+.persp{perspective:1500px}
+.shot{border-radius:18px;overflow:hidden;background:#0008;box-shadow:0 0 0 7px #ffffff26,0 50px 80px -30px #000a;will-change:transform}
+.shot img{width:100%}
+@media(min-width:900px) and (min-height:640px){.js .big{position:sticky;top:0}.big .in{min-height:100vh}}
+@media(max-width:860px){.big .in{grid-template-columns:minmax(0,1fr);min-height:0}.big .persp{order:-1}}
+
+#more{background:var(--lilac);padding:clamp(70px,9vw,130px) 0;border-radius:36px 36px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 26px;padding:0 var(--g)}
+.card{display:block;text-decoration:none;perspective:900px}
+.card div{border-radius:16px;overflow:hidden;box-shadow:0 26px 40px -26px var(--ink);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.card strong{display:block;margin-top:18px;font-size:23px;font-weight:900;line-height:1.25}.card strong+span{display:block;margin-top:4px}
+.card:hover strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* what I do */
+#skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden;background:var(--red)}
+.side{padding:clamp(92px,9vw,130px) var(--g)}.side:first-child{background:var(--butter)}.side:last-child{background:var(--red)}
+.side li{padding:16px 0;border-top:3px solid var(--ink)}.side ul{margin-top:34px}
+.side b{display:block;font-size:21px;font-weight:700;line-height:1.35}
+@media(max-width:760px){#skills{grid-template-columns:minmax(0,1fr)}}
+
+/* jobs */
+#jobs{background:var(--ink);color:#fff;padding:clamp(96px,10vw,140px) var(--g)}
+.top{display:flex;align-items:center;gap:clamp(18px,3vw,40px);margin-bottom:clamp(34px,5vw,64px)}
+.top img{width:clamp(92px,13vw,180px);border-radius:28px;flex:none}
+.job{padding:26px 0;border-top:2px solid #ffffff40}
+.job dt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;font-size:clamp(21px,2.4vw,31px);font-weight:700;line-height:1.3}
+.job dt span:last-child{font-size:17px;font-weight:500;align-self:center}
+.job p{max-width:60ch;margin-top:8px;color:#f3dfe3}
+.rail{height:26px;margin-top:18px;border-radius:8px;background:#ffffff1f;overflow:hidden}
+.rail i{display:block;height:100%;border-radius:8px;margin-inline-start:var(--a);width:var(--w);background:var(--c);transform-origin:0 50%}[dir=rtl] .rail i{transform-origin:100% 50%}
+.years{display:flex;justify-content:space-between;font-size:15px;padding-top:8px}
+
+/* contact: the blocks come back */
+#contact{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:56vh var(--g) 30px;color:var(--ink)}
+#contact .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px 5vw;align-items:end}
+#contact .ways{margin-top:18px;display:grid;gap:2px;font-size:18px;font-weight:500}#contact .ways a{overflow-wrap:anywhere;padding:7px 0}
+footer{margin-top:34px;padding-top:16px;border-top:2px solid var(--ink);font-size:15px}
+@media(max-width:760px){#contact .cols{grid-template-columns:minmax(0,1fr)}}
+
+/* no script, or less motion asked for: the film is laid out as a page */
+.calm #film,html:not(.js) #film{height:auto}
+.calm .stage,html:not(.js) .stage{position:static;height:auto;overflow:visible}
+.calm .scene,html:not(.js) .scene{position:relative;inset:auto;visibility:visible!important;padding-block:40px}
+.calm #s0,html:not(.js) #s0{min-height:100vh;padding-bottom:40px}
+.calm .scene:not(#s0),html:not(.js) .scene:not(#s0){background:#fff;color:var(--ink)}
+.calm .scene:not(#s0)>div,html:not(.js) .scene:not(#s0)>div{width:min(100%,640px)}
+.calm .strip,html:not(.js) .strip{display:none}.calm .big{position:relative!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header>
+  <a class="me" href="#top" data-ar="رؤوف">Raouf</a>
+  <nav>
+    <a href="#work" data-ar="المشاريع">Projects</a>
+    <a href="#skills" data-ar="بعمل إيه">What I do</a>
+    <a href="#jobs" data-ar="الشغل">Work</a>
+    <a class="keep" href="#contact" data-ar="كلمني">Contact</a>
+    <button id="lang" type="button" lang="ar">عربي</button>
+  </nav>
+</header>
+
+<main id="top">
+<section id="film">
+  <div class="stage">
+    <div class="scene" id="s0"><div>
+      <h1 data-ar="محمد عبد&nbsp;الرؤوف">Mohammed Abdelraouf</h1>
+      <div>
+        <p data-ar="طالب نظم معلومات إدارية في جامعة MTI ومطوّر ويب من مصر. بفهم البيزنس ماشي إزاي، وبعدين أبني له السيستم اللي يشغّله.">Business information systems student at MTI University and web developer in Egypt. I learn how a business runs, then I build the software that runs it.</p>
+        <div class="row"><a class="btn" href="#work" data-ar="شوف المشاريع">See projects</a><a class="btn lite" href="#contact" data-ar="كلمني">Contact me</a></div>
+      </div></div></div>
+    <div class="scene"><div>
+      <h2 data-ar="ببدأ من البيزنس">I start with the business</h2>
+      <p data-ar="قبل ما أكتب سطر كود بعرف مين بيعمل إيه، والفلوس ماشية فين، وأنهي خطوة معطّلة الشغل. ده بيطلع في متطلبات واضحة، ومخطط تدفق بيانات، وتصميم للجداول.">Before any code, I find out who does what, where the money moves and which step slows everyone down. That becomes clear requirements, a data flow diagram and a table design.</p>
+    </div></div>
+    <div class="scene"><div>
+      <h2 data-ar="بكلم العملاء كل يوم">I talk to customers every shift</h2>
+      <p data-ar="بشتغل Live chat في تليبيرفورمانس على أكونت طلبات من فبراير 2026: استرجاع فلوس، أوردرات متأخرة، ومشاكل حسابات. بعرف العميل بيتضايق من إيه، وببني على الأساس ده.">I have worked live chat at Teleperformance on the Talabat account since February 2026: refunds, late orders, account problems. I know what annoys a customer, and I design around it.</p>
+    </div></div>
+    <div class="scene"><div>
+      <h2 data-ar="وبعدين أكتب الكود">Then I write the code</h2>
+      <p data-ar="React و JavaScript و Node.js للويب، و PHP و MySQL ورا الموقع، و Flutter للموبايل، و Python للبوتات.">React, JavaScript and Node.js for the web, PHP and MySQL behind it, Flutter for mobile and Python for bots.</p>
+    </div></div>
+    <div class="scene"><div>
+      <h2 data-ar="والبيانات في أمان">I keep the data safe</h2>
+      <p data-ar="في MTI-Study الجداول مقفولة، والمتصفح بينادي على دوال محددة بس، والإجابة مبتخرجش من الداتابيز غير بعد ما الطالب يجاوب.">In MTI-Study the tables are private, the browser can only call set functions, and an answer never leaves the database until the student has answered.</p>
+    </div></div>
+    <div class="scene"><div>
+      <h2 data-ar="والموقع ينزل أونلاين">And I put it online</h2>
+      <p data-ar="كل مشروع تحت شغال دلوقتي على لينك حقيقي. افتحه وجرّبه بنفسك.">Every project below is live at a real address. Open one and try it.</p>
+    </div></div>
+    <div class="strip">
+      <button class="play" id="play" type="button" aria-label="Play the film"><svg class="a" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+      <div class="clips" id="clips"></div>
+      <div class="count"><span id="fr">0</span> / 500</div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="solid">
+  <div class="head"><h2 data-ar="مشاريع تقدر تفتحها دلوقتي">Projects you can open now</h2>
+  <p data-ar="الكود بتاعها كلها على GitHub.">The code for all of them is on GitHub.</p></div>
+  <div id="bigs"></div>
+</section>
+<section id="more" class="solid">
+  <div class="head"><h2 data-ar="ومشاريع تانية">More builds</h2><p data-ar="منهم تصميمات تدريب على براندات معروفة، مش شغل رسمي ليها.">Some are practice designs for famous brands, not work for those companies.</p></div>
+  <div class="grid" id="cards"></div>
+</section>
+
+<section id="skills" class="solid">
+  <div class="side"><h2 data-ar="ناحية البيزنس">On the business side</h2><ul>
+    <li><b data-ar="تحليل النظم">Systems analysis</b><span data-ar="متطلبات، DFD، ERD، ورسم خطوات الشغل.">Requirements, DFDs, ERDs and process maps.</span></li>
+    <li><b data-ar="خدمة العملاء">Customer service</b><span data-ar="Live chat تحت ضغط، وحل الشكوى من أول مرة.">Live chat under pressure, solving it on first contact.</span></li>
+    <li><b data-ar="البيع بالاستشارة">Consultative sales</b><span data-ar="لابتوبات وتجميعات على قد ميزانية العميل واستخدامه.">Laptops and PC builds matched to budget and use.</span></li>
+    <li><b data-ar="شيتات ومتابعة">Sheets and tracking</b><span data-ar="Google Sheets بمعادلات مخصصة.">Google Sheets with custom formulas.</span></li></ul></div>
+  <div class="side"><h2 data-ar="وناحية الكود">On the code side</h2><ul>
+    <li><b data-ar="واجهات">Front end</b><span>React, Vite, Tailwind CSS, GSAP, Lenis</span></li>
+    <li><b data-ar="باك إند وداتابيز">Back end and data</b><span>Node.js, PHP, MySQL, Postgres, Supabase, Firebase</span></li>
+    <li><b data-ar="موبايل وبوتات">Mobile and bots</b><span data-ar="Flutter و Dart، و Python لبوتات ديسكورد">Flutter and Dart, Python for Discord bots</span></li>
+    <li><b data-ar="فيديو وتصميم">Video and design</b><span>Photoshop, Premiere Pro, CapCut, OBS Studio</span></li></ul></div>
+</section>
+
+<section id="jobs" class="solid">
+  <div class="top"><img src="img/me.jpg" width="480" height="480" alt="Mohammed Abdelraouf"><h2 data-ar="اشتغلت فين">Where I have worked</h2></div>
+  <dl>
+    <div class="job"><dt><span data-ar="تليبيرفورمانس، أكونت طلبات">Teleperformance, Talabat account</span><span data-ar="فبراير 2026 لحد دلوقتي">February 2026 to now</span></dt><dd><p data-ar="خدمة عملاء Live chat: استرجاع، توصيل، وتصعيدات الحسابات.">Live chat support: refunds, delivery and account escalations.</p><div class="rail"><i style="--a:54.17%;--w:45.83%;--c:var(--red)"></i></div></dd></div>
+    <div class="job"><dt><span data-ar="مول البستان">Mall Elbostan</span><span data-ar="يونيو لديسمبر 2025">June to December 2025</span></dt><dd><p data-ar="مبيعات لابتوبات وهاردوير: ترشيح المواصفات، والفحص، وتظبيط الميزانية.">Laptop and hardware sales: choosing specs, testing machines and working to a budget.</p><div class="rail"><i style="--a:20.83%;--w:29.17%;--c:var(--butter)"></i></div></dd></div>
+    <div class="job"><dt><span data-ar="كازيون ماركت">Kazyon Market</span><span data-ar="يناير لمارس 2025">January to March 2025</span></dt><dd><p data-ar="كاشير: نقطة البيع، وتقفيل الدرج، والجرد.">Cashier: point of sale, balancing the drawer and stock counts.</p><div class="rail"><i style="--a:0%;--w:12.5%;--c:var(--lilac)"></i></div></dd></div>
+  </dl>
+  <div class="years"><span data-ar="يناير 2025">January 2025</span><span data-ar="ديسمبر 2026">December 2026</span></div>
+</section>
+
+<section id="contact">
+  <div class="cols"><h2 data-ar="عندك بيزنس محتاج سيستم؟ كلمني.">Have a business that needs software? Write to me.</h2>
+  <div><div class="row"><a class="btn" href="https://wa.me/201098539085" data-ar="واتساب">WhatsApp</a><button class="btn lite" id="copy" type="button" data-ar="انسخ الإيميل">Copy email</button></div>
+  <div class="ways"><a href="mailto:mohammedabdelrouf85@gmail.com">mohammedabdelrouf85@gmail.com</a><a href="tel:+201098539085"><bdi dir="ltr">+20 109 853 9085</bdi></a><a href="https://github.com/mohammedabdelrouf85">github.com/mohammedabdelrouf85</a></div></div></div>
+  <footer data-ar="محمد عبد&nbsp;الرؤوف، مصر، 2026">Mohammed Abdelraouf, Egypt, 2026</footer>
+</section>
+</main>
+
+<script>
+{ // words first: projects and language work even if no library loads
+const P='https://mohammedabdelrouf85.github.io/',G='https://github.com/mohammedabdelrouf85/';
+const bigs=[
+ {n:'MTI-Study',i:'mti',u:P+'mti-study/',g:'mti-study',bg:'#2b2d7c',ac:'#ffe291',t:['React','Vite','Supabase','Postgres'],
+  en:'A free study site for third-year students at MTI University: lessons, flashcards, exams, duels between classmates and a plan for the night before. In Arabic and English.',ar:'موقع مذاكرة مجاني لطلبة سنة تالتة في جامعة MTI: دروس، وكروت، وامتحانات، ومنافسات بين الزمايل، وخطة لليلة الامتحان. بالعربي والإنجليزي.'},
+ {n:'Health Vibe AI',i:'health',u:'https://healthvibes.app/',g:'Health-Vibe',bg:'#07413f',ac:'#7ff0dc',t:['Node.js','Firebase','Flutter','Python'],
+  en:'Respiratory assessment where a doctor reviews every case before the patient gets a report. A team project with accounts for patients, doctors and clinics. The model is trained on synthetic data and has not been clinically validated.',ar:'تقييم لأمراض الصدر، والدكتور بيراجع كل حالة قبل ما التقرير يوصل للمريض. مشروع فريق، فيه حسابات للمرضى والدكاترة والعيادات. الموديل متدرب على بيانات اصطناعية ولسه متراجعش إكلينيكيًا.'},
+ {n:'Heroes Gym',i:'heroes',u:P+'Heros/',g:'Heros',bg:'#15121a',ac:'#c7adff',t:['JavaScript','GSAP','ScrollTrigger','Lenis'],
+  en:'An Arabic site for a gym in Giza: training zones, memberships, VIP services and supplements, with a layered opening scene and smooth scrolling throughout.',ar:'موقع عربي لجيم في الجيزة: مناطق التمرين، والاشتراكات، وخدمات VIP، والمكملات، بمشهد افتتاحي من طبقات وسكرول ناعم في الموقع كله.'},
+ {n:'MathLoop',i:'math',u:P+'MathLoop/',g:'MathLoop',bg:'#0d2233',ac:'#5fe8c0',t:['React','Vite','Tailwind CSS','Framer Motion'],
+  en:'An endless mental maths game against the clock. Streaks, coins and power-ups keep it moving, and it gets harder as you improve.',ar:'لعبة حساب ذهني من غير نهاية وضد الوقت، فيها سلسلة إجابات وعملات ومساعدات، وبتصعب كل ما تتحسن.'}];
+const cards=[
+ ['Art Corner','art','art-corner','A bilingual café site with a filterable menu and jazz generated in the browser.','موقع كافيه بلغتين، بمنيو بفلاتر وموسيقى جاز بتتولد جوه المتصفح.'],
+ ['Prof. Dr. Abdelraouf Ramadan','prof','Abdelraouf-Ramadan-','An academic site with a searchable list of research papers.','موقع أكاديمي بقائمة أبحاث تقدر تدوّر فيها.'],
+ ['Barger King','burger','BargerKing','Practice build: an Arabic burger restaurant page.','تدريب: صفحة عربية لمطعم برجر.'],
+ ['Dairy Milk','dairy','Dairy-Milk','Practice build: a chocolate brand page in React.','تدريب: صفحة براند شوكولاتة بـ React.'],
+ ['Mac Masr','mac','MacMasr','Practice build: a fast-food ordering page in Arabic.','تدريب: صفحة طلب أكل سريع بالعربي.'],
+ ['Gaming Zone','gaming','Gaming-Zone','The first site I made, in September 2025.','أول موقع عملته، في سبتمبر 2025.']];
+const $=i=>document.getElementById(i);
+const w=(en,ar)=>`data-ar="${ar}">${en}`;
+$('bigs').innerHTML=bigs.map(b=>`<article class="big" style="--bg:${b.bg};--ac:${b.ac}"><div class="in"><div><h3 dir="ltr" style="text-align:start"><bdi>${b.n}</bdi></h3><p ${w(b.en,b.ar)}</p><ul>${b.t.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn lite" href="${b.u}" ${w('Open the site','افتح الموقع')}</a><a class="btn line" href="${G+b.g}" ${w('See the code','شوف الكود')}</a></div></div><div class="persp"><div class="shot"><img src="img/${b.i}.jpg" width="1280" height="800" alt="${b.n}"></div></div></div></article>`).join('');
+$('cards').innerHTML=cards.map(c=>`<a class="card" href="${P+c[2]}/"><div><img src="img/${c[1]}.jpg" width="900" height="562" alt="" loading="lazy"></div><strong><bdi>${c[0]}</bdi></strong><span ${w(c[3],c[4])}</span></a>`).join('');
+const clips=[['Name','الاسم'],['Business','البيزنس'],['Customers','العملاء'],['Code','الكود'],['Data','البيانات'],['Online','أونلاين']];
+$('clips').innerHTML=clips.map(c=>`<button type="button" ${w(c[0],c[1])}</button>`).join('')+'<i></i>';
+const words=[...document.querySelectorAll('[data-ar]')];for(const e of words)e.dataset.en=e.textContent;
+const get=()=>{try{return localStorage.getItem('lang')}catch{return null}};
+window.setLang=l=>{const r=document.documentElement;r.lang=l;r.dir=l==='ar'?'rtl':'ltr';
+ for(const e of words)e.textContent=e.dataset[l];
+ for(const e of document.querySelectorAll('.clips button'))e.setAttribute('aria-label',e.textContent);
+ $('lang').textContent=l==='ar'?'English':'عربي';$('lang').lang=l==='ar'?'en':'ar';dispatchEvent(new Event('langchange2'))};
+setLang(get()||(/^ar/.test(navigator.language||'')?'ar':'en'));
+$('lang').onclick=()=>{const l=document.documentElement.lang==='ar'?'en':'ar';try{localStorage.setItem('lang',l)}catch{}setLang(l)};
+$('copy').onclick=async()=>{const b=$('copy'),l=()=>document.documentElement.lang;let ok=true;try{await navigator.clipboard.writeText('mohammedabdelrouf85@gmail.com')}catch{ok=false}
+ b.textContent=ok?(l()==='ar'?'اتنسخ':'Copied'):(l()==='ar'?'انسخه من تحت':'Copy it below');setTimeout(()=>b.textContent=b.dataset[l()],1800)};
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
